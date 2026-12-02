@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5d45">
 <title>Poin 108 – Pencatat Skor Majiang Sport Indonesia</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🀄</text></svg>">
 <style>
@@ -82,12 +83,36 @@ tr.tot td{font-weight:700;border-top:2px solid var(--green)}
 .fab.ok{background:var(--green);color:var(--card)}.fab.no{background:#a3262a;color:#fff}
 @media(min-width:860px){.fab{display:none}}
 @media(prefers-reduced-motion:reduce){.dl.new,.toast{animation:none}}
+body{overflow-x:hidden}button{touch-action:manipulation}
+.seat input{text-overflow:ellipsis}.seat input[readonly]{cursor:pointer}
+@media(max-width:859px){
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--green);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
+nav button{border-radius:10px;padding:11px 4px;font-size:14px}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+header{padding-bottom:12px}
+.fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+main{padding:10px}section{padding:12px}
+label.o{padding:11px 2px}.num{padding:8px 2px}
+.st button{width:40px;height:40px}
+.chips button{padding:9px 14px}
+.seg{width:100%}.seg button{flex:1;padding:10px 8px}
+.btn{padding:14px}
+}
+@media(max-width:480px){
+.table{aspect-ratio:5/7;border-width:6px;border-radius:20px}
+.seat{padding:6px 4px;border-radius:10px}
+.seat.l,.seat.r{width:28%;margin-top:-58px}
+.seat.t,.seat.b{width:40%;left:30%}
+.seat .w{font-size:22px}.seat input{font-size:13px;margin:2px 0}.seat .sc{font-size:18px}.seat .dl{font-size:15px}.seat small{font-size:9px}
+.ctr{left:31%;right:31%}.gm{font-size:16px}.ctr .btn{padding:8px 10px;font-size:12px}
+th,td{padding:6px 4px;font-size:13px}
+}
 </style>
 </head>
 <body>
 <header>
 <h1>Poin 108</h1><p>Majiang Sport Indonesia – PB ORAMA. Pencatat skor per permainan.</p>
-<nav id="nav"><button data-t="t1" class="on">Meja</button><button data-t="t2">Permainan</button><button data-t="t3">Klasemen &amp; Log</button></nav>
+<nav id="nav"><button data-t="t1" class="on">Meja</button><button data-t="t2">Permainan</button><button data-t="t3">Klasemen</button></nav>
 </header>
 <main>
 
@@ -254,14 +279,14 @@ function csv(){
  var t=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="poin108-log.csv";a.click();
 }
-var WC=["東","南","西","北"],WN=["Timur","Selatan","Barat","Utara"],V={win:0,dis:1,pen:-1},flash=null;
+var WC=["東","南","西","北"],WN=["Timur","Selatan","Barat","Utara"],V={win:0,dis:1,pen:-1},flash=null,coarse=matchMedia("(pointer:coarse)").matches;
 function tbl(){
  var dl=dealer(),tot=[0,0,0,0],n=D.g.length,last=D.g[n-1];
  D.g.forEach(function(g){g.s.forEach(function(v,i){tot[i]+=v})});
  for(var i=0;i<4;i++){
   var w=(i-dl+4)%4,rec=D.g.slice(-4,-1).reverse().map(function(g){return "+"+g.s[i]});
   $("s"+i).className="seat "+"brtl"[i]+(i===dl?" dealer":"");
-  $("s"+i).innerHTML='<div class="w'+(w?'':' e')+'">'+WC[w]+'<small>'+WN[w]+(i===dl?' · Tuan Rumah':'')+'</small></div><input class="nm" id="n'+i+'" value="'+esc(D.p[i])+'" maxlength="24" aria-label="Nama pemain '+(i+1)+'"><div class="sc">'+tot[i]+'</div><div class="dl'+(flash?' new':'')+'">'+(last?'+'+last.s[i]:'–')+'</div><small>poin terakhir'+(rec.length?'<br>sebelumnya '+rec.join(" "):'')+'</small>';
+  $("s"+i).innerHTML='<div class="w'+(w?'':' e')+'">'+WC[w]+'<small>'+WN[w]+(i===dl?' · Tuan Rumah':'')+'</small></div><input class="nm" id="n'+i+'" value="'+esc(D.p[i])+'" maxlength="24"'+(coarse?' readonly':'')+' aria-label="Nama pemain '+(i+1)+'"><div class="sc">'+tot[i]+'</div><div class="dl'+(flash?' new':'')+'">'+(last?'+'+last.s[i]:'–')+'</div><small>poin terakhir'+(rec.length?'<br>sebelumnya '+rec.join(" "):'')+'</small>';
  }
  $("gm").textContent=n>=8?"Babak selesai":"Permainan "+(n+1)+" / 8";
  $("gd").textContent="Tuan Rumah: "+D.p[dl];
@@ -270,6 +295,7 @@ function tbl(){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;V[b.dataset.c]=+b.dataset.v;if(V.dis===V.win)V.dis=(V.win+1)%4;chipOn()});
 document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("nm")){var i=+t.id.slice(1);D.p[i]=t.value.trim()||"Pemain "+(i+1);t.value=D.p[i];store()}});
+document.addEventListener("click",function(e){var t=e.target;if(t.classList&&t.classList.contains("nm")&&t.readOnly){var i=+t.id.slice(1),v=prompt("Nama pemain "+(i+1),D.p[i]);if(v!==null){D.p[i]=v.trim()||"Pemain "+(i+1);store();tbl();fillSel()}}});
 $("fab").onclick=function(){$("tot").scrollIntoView({behavior:"smooth"})};
 function names(){D.p=[0,1,2,3].map(function(i){return $("n"+i).value.trim()||"Pemain "+(i+1)})}
 function tab(t){[].forEach.call(document.querySelectorAll(".tab"),function(e){e.style.display=e.id===t?"block":"none"});
