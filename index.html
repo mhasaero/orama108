@@ -7,193 +7,170 @@
 <title>Poin 108 – Pencatat Skor Majiang Sport Indonesia</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🀄</text></svg>">
 <style>
-:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d2a24;--mute:#5d6b63;--line:#d9d2c0;--green:#1f5d45;--green2:#e1eee6;--red:#a3262a;--red2:#f6e4e2;--gold:#a67a1c}
-@media (prefers-color-scheme:dark){:root{--bg:#14201a;--card:#1c2b23;--ink:#ece8da;--mute:#9db0a5;--line:#34483c;--green:#6fcf9f;--green2:#21392d;--red:#ff8d88;--red2:#3a2321;--gold:#e0b45a;color-scheme:dark}}
+:root{--bg:#f7f3ea;--card:#fffdf8;--soft:#efeadf;--sage:#d7e4d0;--ink:#123c2c;--mute:#6b7d73;--line:#e0dac9;--green:#0a4d35;--green2:#e1eee6;--red:#c0302b;--red2:#f6e4e2;--gold:#a67a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c16;--card:#1a2a22;--soft:#22352b;--sage:#2b4a39;--ink:#e9efe8;--mute:#9db0a5;--line:#34483c;--green:#7fd3a8;--green2:#21392d;--red:#ff8d88;--red2:#3a2321;--gold:#e0b45a;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-h1,h2{font-family:Georgia,serif;margin:0}
-header{background:var(--green);color:var(--card);padding:16px 14px 0}
-header h1{font-size:22px}header p{margin:2px 0 10px;font-size:13px;opacity:.85}
-nav{display:flex;gap:4px}
-nav button{flex:1;border:0;background:rgba(255,255,255,.15);color:inherit;padding:10px 6px;border-radius:8px 8px 0 0;font:inherit;font-size:14px;cursor:pointer}
-nav button.on{background:var(--bg);color:var(--green);font-weight:700}
-main{max-width:1000px;margin:0 auto;padding:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 calc(110px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+button{font-family:inherit;touch-action:manipulation}
+header{max-width:1000px;margin:0 auto;padding:18px 16px 0}
+h1{font:800 34px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-1px;color:var(--green);margin:0}
+h2{font:800 22px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--green);margin:0 0 10px}
+section h2{font-size:17px}
+main{max-width:1000px;margin:0 auto;padding:12px 16px}
 .tab{display:none}.tab.on{display:block}
 .grid{display:grid;gap:12px}
-@media(min-width:860px){.grid{grid-template-columns:1fr 340px;align-items:start}.stick{position:sticky;top:12px}}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-h2{font-size:18px;color:var(--green);margin-bottom:8px}
-label.o{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;border-bottom:1px dotted var(--line);cursor:pointer;font-size:15px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 340px;align-items:start}.stick{position:sticky;top:12px}.fab{display:none}}
+section,.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:11px 2px;border-bottom:1px dotted var(--line);cursor:pointer;font-size:15px}
 label.o:last-child{border:0}
-label.o input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--green)}
+label.o input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--green)}
 .pt{margin-left:auto;color:var(--gold);font-weight:700;white-space:nowrap;padding-left:8px}
 .sub{font-size:12.5px;color:var(--mute);display:block;font-weight:400}
 .note{font-size:12.5px;color:var(--mute);margin:6px 0 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.seg{display:flex;border:1px solid var(--green);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:transparent;color:var(--green);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg{display:flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden;width:100%}
+.seg button{flex:1;border:0;background:transparent;color:var(--green);padding:10px 8px;font-size:14px;cursor:pointer}
 .seg button.on{background:var(--green);color:var(--card)}
-.num{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-bottom:1px dotted var(--line);font-size:15px}
+.num{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px dotted var(--line);font-size:15px}
 .num:last-child{border:0}
 .st{display:flex;align-items:center;gap:8px}
-.st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:18px;cursor:pointer}
-.st b{min-width:18px;text-align:center}
-input[type=text],select,input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-.f{display:grid;gap:8px;grid-template-columns:1fr 1fr}
-@media(max-width:480px){.f{grid-template-columns:1fr}}
-.pl{display:grid;grid-template-columns:auto 1fr 56px 56px;gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
-.btn{width:100%;padding:12px;border:0;border-radius:8px;background:var(--green);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
-.btn.s{background:transparent;border:1px solid var(--green);color:var(--green)}
-.btn.d{background:transparent;border:1px solid var(--red);color:var(--red)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.st button{width:40px;height:40px;border-radius:50%;border:0;background:var(--sage);color:var(--green);font-size:20px;cursor:pointer}
+.st b{min-width:20px;text-align:center}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.total{font:700 48px/1 Georgia,serif;color:var(--green)}
-.badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:600;margin:6px 0}
+input[type=text],select,input[type=number]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.f{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.pl{display:grid;grid-template-columns:auto 1fr 56px 56px;gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
+.btn{width:100%;padding:14px;border:0;border-radius:999px;background:var(--green);color:var(--card);font-weight:800;letter-spacing:.5px;cursor:pointer;margin-top:8px;font-size:15px}
+.btn.s{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.btn.d{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.total{font:800 52px/1 "Segoe UI",sans-serif;color:var(--green)}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:6px 0}
 .ok{background:var(--green2);color:var(--green)}.no{background:var(--red2);color:var(--red)}
 ul{list-style:none;margin:6px 0;padding:0;font-size:14px}
-li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted var(--line)}
+li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted var(--line)}
 li.x{color:var(--mute)}li.x span:first-child{text-decoration:line-through}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
 th:first-child,td:first-child,td.l,th.l{text-align:left}
-tr.tot td{font-weight:700;border-top:2px solid var(--green)}
-.banner{background:var(--green2);color:var(--green);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
-.table{position:relative;aspect-ratio:4/5;max-width:560px;margin:0 auto 12px;border-radius:26px;background:radial-gradient(circle at 50% 50%,#2f7d5b,#1b553d 72%);border:10px solid #6b4a2b;box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.25);color:#fff}
-@media(min-width:600px){.table{aspect-ratio:1/1}}
-.seat{position:absolute;width:38%;text-align:center;background:#fffdf8;color:#1d2a24;border-radius:12px;padding:8px 6px;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .2s}
-.seat:hover{transform:translateY(-3px)}
-.seat.dealer{box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.4)}
-.seat.b{bottom:12px;left:31%}.seat.t{top:12px;left:31%}.seat.l,.seat.r{width:27%;top:50%;margin-top:-62px}.seat.l{left:8px}.seat.r{right:8px}
-.seat .w{font:700 26px/1 serif}.seat .w.e{color:#a3262a}
-.seat small{display:block;font:400 10px/1.3 "Segoe UI",sans-serif;color:#5d6b63}
-.seat input{background:transparent;color:#1d2a24;border:0;border-bottom:1px dashed #b9b19a;border-radius:0;padding:2px;text-align:center;font-weight:700;font-size:14px;margin:4px 0}
-.seat .sc{font:700 20px/1.1 Georgia,serif}
-.seat .dl{font:700 16px/1.3 "Segoe UI",sans-serif;color:#1f5d45}
-.dl.new{animation:pop .7s}
-@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
-.ctr{position:absolute;left:31%;right:31%;top:50%;transform:translateY(-50%);text-align:center}
-.gm{font:700 18px/1.2 Georgia,serif}.gd{font-size:12px;opacity:.85;margin-bottom:8px}
-.ctr .btn{width:auto;padding:8px 12px;font-size:13px;margin:0;background:#fffdf8;color:#1f5d45}
-.toast{display:none;background:var(--gold);color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:600;text-align:center;animation:pop .5s}
+tr.tot td{font-weight:800;border-top:2px solid var(--green)}
+.banner{background:var(--sage);color:var(--green);padding:12px 16px;border-radius:16px;margin-bottom:12px;font-weight:700}
+.toast{display:none;max-width:460px;margin:0 auto 12px;background:var(--green);color:var(--card);border-radius:16px;padding:12px 14px;font-weight:600;text-align:center;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.chips button{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chips button{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer}
 .chips button.on{background:var(--green);color:var(--card)}
-.fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;padding:12px 18px;font:700 16px "Segoe UI",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;z-index:5}
-.fab.ok{background:var(--green);color:var(--card)}.fab.no{background:#a3262a;color:#fff}
-@media(min-width:860px){.fab{display:none}}
-@media(prefers-reduced-motion:reduce){.dl.new,.toast{animation:none}}
-.tgl{font-size:12px;color:var(--mute);margin:8px 0 3px}.tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px;max-width:300px}.tr.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tb,.ht{border:1px solid #b9b197;background:linear-gradient(#fffef9,#efe9d4);border-radius:5px;display:block;cursor:pointer;padding:2px;box-shadow:0 3px 0 #2f9e5b,0 5px 4px rgba(0,0,0,.25);margin-bottom:4px}.tb svg,.ht svg{display:block;width:100%;height:100%}
-.tb{flex:1;min-width:0;aspect-ratio:3/4}.ht{width:34px;height:45px}
-.tb b,.ht b{font-size:18px;line-height:1}.tb i,.ht i{font-style:normal;font-size:9px;line-height:1.2;font-family:"Segoe UI",sans-serif}
+.fab{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;z-index:5}
+.fab.ok{background:var(--green);color:var(--card)}.fab.no{background:#c0302b;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:flex-start;max-width:460px;margin:8px auto 18px}
+.top h2{font-size:30px;margin:0}.sub2{font-style:italic;color:var(--mute)}
+.wc{text-align:center}.wcc{width:64px;height:64px;border-radius:50%;background:var(--green);color:var(--card);display:flex;align-items:center;justify-content:center;font:400 30px serif}
+.wc small{display:block;font-style:italic;color:var(--mute);font-size:12px;margin-top:4px}
+.tbl2{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;max-width:460px;margin:0 auto 8px}
+.sc2{position:relative;display:flex;border-radius:24px;background:var(--soft);border:2px solid var(--sage);cursor:pointer;min-height:112px;min-width:0}
+.sc2.wide{grid-column:1/-1;justify-self:center;width:64%}
+.sl{flex:1;padding:14px 8px 10px 16px;min-width:0}
+.nm2{font-weight:800;font-size:15px;color:var(--green);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seatn{font-style:italic;color:var(--mute);font-size:13px}
+.scr{font:800 26px/1.2 "Segoe UI",sans-serif;color:var(--green);margin-top:8px;white-space:nowrap}.scr small{font-size:12px;font-weight:700;color:var(--gold);margin-left:5px}
+.sr{width:40%;flex:none;background:var(--sage);border-radius:0 22px 22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:700;color:var(--green)}
+.wch{width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--green);display:flex;align-items:center;justify-content:center;font:400 22px serif}
+.sc2.dealer{border-color:var(--green)}.sc2.dealer .sr{background:var(--green);color:var(--card)}
+.dtag{position:absolute;top:-13px;left:18px;background:var(--green);color:var(--card);font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 12px;border-radius:12px 12px 0 0}
+.act{display:flex;gap:12px;max-width:460px;margin:18px auto 22px}
+.rec{flex:1;background:var(--green);color:var(--card);border:0;border-radius:999px;padding:20px;font-weight:800;letter-spacing:2px;font-size:16px;cursor:pointer}
+.rnd{width:64px;height:64px;border-radius:50%;border:0;background:var(--sage);color:var(--green);font-size:26px;cursor:pointer}
+.hh{display:flex;justify-content:space-between;align-items:center;max-width:460px;margin:0 auto 8px;font-family:ui-monospace,Consolas,monospace;color:var(--mute)}
+.lnk{border:0;background:none;color:var(--green);font-weight:700;letter-spacing:.5px;text-decoration:underline dotted;cursor:pointer;font-size:15px;padding:6px}.lnk.red{color:var(--red);text-decoration:none}
+.hi{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin:0 auto 8px;max-width:460px}
+.hn{width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.hi small{display:block;color:var(--mute);font-size:12.5px}
+#cfgp{max-width:460px;margin:0 auto 16px}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92%,420px);z-index:20;display:flex;gap:4px;padding:8px;border-radius:999px;background:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.2);border:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);padding:8px 4px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:var(--sage);color:var(--green)}
+.tgl{font-size:12px;color:var(--mute);margin:10px 0 4px}
+.tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px;max-width:300px}.tr.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb,.ht{border:1px solid #b9b197;background:linear-gradient(#fffef9,#efe9d4);border-radius:5px;display:block;cursor:pointer;padding:2px;box-shadow:0 3px 0 #2f9e5b,0 5px 4px rgba(0,0,0,.25);margin-bottom:4px}
+.tb svg,.ht svg{display:block;width:100%;height:100%}
+.tb{aspect-ratio:3/4;min-width:0}.ht{width:34px;height:45px}
 .tb:active,.ht:active{transform:translateY(3px);box-shadow:0 0 0 #2f9e5b}.tb.sel{outline:3px solid var(--gold);transform:translateY(-3px)}
-.c0{color:#a3262a}.c1{color:#1f7a3d}.c2{color:#1a4f9c}.c3{color:#1b2a5e}.cj{color:#a3262a;border-color:#a3262a}
-.hand{display:flex;flex-wrap:wrap;gap:4px;min-height:54px;padding:8px;border:1px dashed var(--line);border-radius:8px;margin:6px 0}
+.hand{display:flex;flex-wrap:wrap;gap:4px;min-height:54px;padding:8px;border:1.5px dashed var(--line);border-radius:14px;margin:6px 0}
 .hl{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:10px;gap:6px}
-.mini{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
-.hinfo{font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--green2);color:var(--green)}.hinfo.bad{background:var(--red2);color:var(--red)}
-body{overflow-x:hidden}button{touch-action:manipulation}
-.seat{overflow:hidden}.seat input{display:block;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}.gm{white-space:nowrap}.seat input[readonly]{cursor:pointer}
-@media(max-width:859px){
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--green);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;box-shadow:0 -2px 10px rgba(0,0,0,.25)}
-nav button{border-radius:10px;padding:11px 4px;font-size:14px}
-body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-header{padding-bottom:12px}
-.fab{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-main{padding:10px}section{padding:12px}
-label.o{padding:11px 2px}.num{padding:8px 2px}
-.st button{width:40px;height:40px}
-.chips button{padding:9px 14px}
-.seg{width:100%}.seg button{flex:1;padding:10px 8px}
-.btn{padding:14px}
-}
-@media(max-width:480px){
-.table{aspect-ratio:5/7;border-width:6px;border-radius:20px}
-.seat{padding:6px 4px;border-radius:10px}
-.seat.l,.seat.r{width:28%;margin-top:-58px}
-.seat.t,.seat.b{width:40%;left:30%}
-.seat .w{font-size:22px}.seat input{font-size:13px;margin:2px 0}.seat .sc{font-size:18px}.seat .dl{font-size:15px}.seat small{font-size:9px}
-.ctr{left:30%;right:30%}.gm{font-size:14px;margin-bottom:8px}.gd{display:none}.ctr .btn{padding:8px;font-size:12px;white-space:nowrap}
-th,td{padding:6px 4px;font-size:13px}
-}
+.mini{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.hinfo{font-size:13.5px;padding:10px 12px;border-radius:14px;background:var(--green2);color:var(--green)}.hinfo.bad{background:var(--red2);color:var(--red)}
+@media(max-width:480px){.f{grid-template-columns:1fr}.sc2.wide{width:72%}}
+.wh{display:flex;align-items:center;gap:12px;max-width:560px;margin:6px auto 16px}
+.wh h2{margin:0;font-size:22px;flex:1;text-align:center}.wh .wt{flex:1}.wh .wt h2{text-align:left}
+.bk{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--sage);background:var(--green2);color:var(--green);font-size:26px;cursor:pointer;flex:none}
+#wz{max-width:460px;margin:0 auto}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
+.pc{background:var(--soft);border:2px solid var(--sage);border-radius:28px;padding:20px 8px 16px;font-size:17px;color:var(--green);cursor:pointer}.pc b{display:block;font-weight:800}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:6px 0 14px}.or:before,.or:after{content:"";flex:1;height:1.5px;background:var(--sage)}
+.soft{display:block;width:100%;background:var(--sage);color:var(--green);border:0;border-radius:22px;padding:18px;font-style:italic;font-size:17px;margin-bottom:10px;cursor:pointer}.soft.big{padding:26px}
+.mc{display:block;width:100%;min-height:150px;background:var(--soft);border:2px solid var(--sage);border-radius:28px;color:var(--green);font-weight:800;font-size:24px;margin-bottom:16px;cursor:pointer}
+.ws{display:flex;gap:10px;text-align:center}.ws .tb{width:44px;margin:0 auto 2px;cursor:default}.ws small{font-size:10px;letter-spacing:1px;color:var(--mute);font-weight:700}
+.fan{display:flex;border-radius:22px;overflow:hidden;background:var(--green2);margin-bottom:12px;position:sticky;top:6px;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fl2{background:var(--green);color:var(--card);width:34%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px}.fl2 b{font:800 52px/1 "Segoe UI",sans-serif}.fl2 span{font-weight:700;letter-spacing:1px}
+.fr2{flex:1;padding:10px 14px;max-height:190px;overflow:auto}.fr2 ul{margin:0}
+.how{background:var(--card);border-radius:18px;padding:4px 14px;margin-bottom:12px}.how summary{cursor:pointer;font-weight:700;color:var(--green);padding:12px 0;font-family:ui-monospace,Consolas,monospace}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:10px}
+.set{background:var(--green2);border-radius:16px;padding:8px;text-align:center}.set.pr{border:2px solid var(--green)}.set.open{background:var(--soft)}
+.sts{display:flex;gap:2px;justify-content:center}.sts .ht{width:24px;height:32px;margin:0;padding:1px;box-shadow:0 2px 0 #2f9e5b;cursor:default}
+.lock{border:0;background:var(--card);color:var(--green);border-radius:999px;padding:5px 8px;font-size:10.5px;font-weight:700;margin-top:8px;cursor:pointer}.cap{display:block;font-size:11px;font-weight:700;color:var(--green);margin-top:8px}
+.cbar{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}.cbar .rec{width:100%}
 </style>
 </head>
 <body>
-<header>
-<h1>Poin 108</h1><p>Majiang Sport Indonesia – PB ORAMA. Pencatat skor per permainan.</p>
-<nav id="nav"><button data-t="t1" class="on">Meja</button><button data-t="t2">Permainan</button><button data-t="t3">Klasemen</button></nav>
-</header>
+<header><h1>poin108</h1></header>
+<nav id="nav"><button data-t="t1" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="16" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="16" rx="2" fill="currentColor"/></svg><span>Meja</span></button><button data-t="t3"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg><span>Klasemen</span></button></nav>
 <main>
 
 <div id="t1" class="tab on">
+<div class="top"><div><h2>Meja</h2><div class="sub2" id="gm"></div></div><div class="wc"><div class="wcc" id="twc">東</div><small id="twl"></small></div></div>
 <div class="toast" id="toast"></div>
-<div class="table">
-<div class="seat b" id="s0"></div><div class="seat r" id="s1"></div><div class="seat t" id="s2"></div><div class="seat l" id="s3"></div>
-<div class="ctr"><div class="gm" id="gm"></div><div class="gd" id="gd"></div><button class="btn" id="go"></button></div>
-</div>
-<section><h2>Pengaturan meja</h2>
-<p class="note" style="margin:0 0 8px">Ketuk nama di meja untuk mengganti. Angin kursi mengikuti Tuan Rumah (Timur), berputar searah kursi.</p>
-<div class="seg" id="lvl" style="display:inline-flex"><button data-v="0">Pemula (tanpa minimum)</button><button data-v="5">Lanjutan (minimum 5)</button></div>
-<p class="note" style="margin:10px 0 4px">Angin meja</p><div class="seg" id="tw" style="display:inline-flex"><button data-v="0">東 Timur</button><button data-v="1">南 Selatan</button><button data-v="2">西 Barat</button><button data-v="3">北 Utara</button></div>
+<div class="tbl2"><div id="s2"></div><div id="s3"></div><div id="s1"></div><div id="s0"></div></div>
+<p class="note" style="text-align:center">Ketuk kartu pemain untuk mengganti nama.</p>
+<div class="act"><button class="rec" id="go"></button><button class="rnd" id="cfg" aria-label="Pengaturan">⚙</button></div>
+<div id="cfgp" class="card" style="display:none">
+<h2>Pengaturan meja</h2>
+<div class="seg" id="lvl"><button data-v="0">Pemula</button><button data-v="5">Lanjutan (min 5)</button></div>
+<p class="note" style="margin:12px 0 6px">Angin meja</p>
+<div class="seg" id="tw"><button data-v="0">東</button><button data-v="1">南</button><button data-v="2">西</button><button data-v="3">北</button></div>
 <button class="btn d" id="newround">Babak baru (hapus log)</button>
-<p class="note">Satu babak = 8 permainan. Data tersimpan otomatis di browser ini.</p>
-</section></div>
+<p class="note">Satu babak = 8 permainan. Data tersimpan otomatis di browser ini.</p></div>
+<div class="hh"><span>Riwayat</span><span><button class="lnk" id="fin">SELESAI</button><button class="lnk red" id="undo2">BATAL</button></span></div>
+<div id="hist"></div></div>
 
 <div id="t2" class="tab">
-<div class="banner" id="bar"></div>
-<div class="grid">
-<div>
-<section><h2>Masukkan ubin kemenangan</h2>
-<p class="note" style="margin:0 0 4px">Ketuk ubin untuk menambah, ketuk ubin di tangan untuk menghapus. 14 ubin (4 kelompok + 1 pasang), tambah 1 untuk tiap kuartet. Joker menggantikan ubin apa pun. Tangan Tertutup dan Menang dari Dinding tetap diisi manual.</p>
-<div id="pal"></div>
-<div class="hl"><b>Tangan: <span id="hc">0</span> ubin</b><span><button class="mini" id="hundo">Batal</button> <button class="mini" id="hclr">Kosongkan</button></span></div>
-<div id="hand" class="hand"></div><div class="hinfo" id="hinfo"></div>
-</section>
-<section><h2>Cara menang</h2>
-<div class="seg" id="way" style="display:inline-flex;margin-bottom:6px"><button data-v="zimo" class="on">Zi-Mo</button><button data-v="hu">HU (buangan)</button></div>
-<label class="o"><input type="checkbox" id="closed"><span>Tangan tertutup<span class="sub">Tidak pernah ambil buangan, kecuali ubin kemenangan terakhir</span></span><span class="pt">+1</span></label>
+<div class="wh"><button class="bk" data-b="hand" aria-label="Kembali">‹</button><div class="wt"><h2>POIN 108</h2><div class="sub2" id="hs"></div></div><div class="ws"><div><div class="tb" id="rw"></div><small>MEJA</small></div><div><div class="tb" id="sw"></div><small>KURSI</small></div></div></div>
+<div class="fan"><div class="fl2"><b id="tot">0</b><span>POIN</span></div><div class="fr2"><ul id="lines"></ul><span class="badge" id="badge"></span></div></div>
+<details class="how"><summary>Cara menang · <span id="hn"></span></summary>
 <label class="o"><input type="checkbox" id="wall"><span>Menang dari dinding seluruhnya<span class="sub">Menggantikan Zi-Mo dan Tangan Tertutup</span></span><span class="pt">+3</span></label>
-</section>
-<section><h2>Struktur kemenangan</h2><p class="note" style="margin:0 0 4px">Terisi otomatis dari ubin di atas (bisa diubah manual). Poin kedua (tanpa joker) dipakai jika joker = 0.</p><div id="struct"></div></section>
-<section><h2>Kelompok khusus</h2>
-<div class="num"><span>Naga Merah (trio/kuartet) <b class="pt">+2</b></span><span class="st"><button data-k="nm" data-d="-1">−</button><b id="v_nm">0</b><button data-k="nm" data-d="1">+</button></span></div>
-<div class="num"><span>Naga Putih/Hijau <b class="pt">+1</b></span><span class="st"><button data-k="nl" data-d="-1">−</button><b id="v_nl">0</b><button data-k="nl" data-d="1">+</button></span></div>
-<label class="o"><input type="checkbox" id="am"><span>Angin Meja</span><span class="pt">+1</span></label>
-<label class="o"><input type="checkbox" id="ad"><span>Angin Duduk<span class="sub">Boleh bersamaan dengan Angin Meja</span></span><span class="pt">+1</span></label>
-<label class="o"><input type="checkbox" id="p28"><span>Pasangan angka 2 atau 8</span><span class="pt">+1</span></label>
-<label class="o"><input type="checkbox" id="nof"><span>Tanpa bunga, naga, angin</span><span class="pt">+2</span></label>
-</section>
-<section><h2>Joker</h2>
-<div class="num"><span>Jumlah joker</span><span class="st"><button data-k="jk" data-d="-1">−</button><b id="v_jk">0</b><button data-k="jk" data-d="1">+</button></span></div>
-<label class="o"><input type="checkbox" id="jp"><span>2 joker sebagai pasangan</span><span class="pt">+10</span></label>
-<label class="o"><input type="checkbox" id="jt"><span>3 joker sebagai trio</span><span class="pt">+20</span></label>
-<label class="o"><input type="checkbox" id="j4"><span>4 joker, menang langsung<span class="sub">Hanya +10</span></span><span class="pt">+10</span></label>
-</section>
-<section><h2>Ubin bunga</h2>
-<div class="num"><span>Bunga merah (0–4)</span><span class="st"><button data-k="fr" data-d="-1">−</button><b id="v_fr">0</b><button data-k="fr" data-d="1">+</button></span></div>
-<div class="num"><span>Bunga hitam (0–4)</span><span class="st"><button data-k="fh" data-d="-1">−</button><b id="v_fh">0</b><button data-k="fh" data-d="1">+</button></span></div>
-<div class="num"><span>Bunga sesuai tempat duduk <b class="pt">+1</b></span><span class="st"><button data-k="fs" data-d="-1">−</button><b id="v_fs">0</b><button data-k="fs" data-d="1">+</button></span></div>
-<p class="note">4 merah +7, 4 hitam +3, 8 lengkap +10 (menang langsung).</p>
-</section>
-</div>
-<aside class="stick">
-<section><h2>Poin tangan</h2>
-<div class="total" id="tot">0</div><span class="badge" id="badge"></span>
-<ul id="lines"></ul>
-<h2 style="margin-top:10px">Pencatatan</h2>
-<label class="sub">Pemenang</label><div class="chips" id="win"></div>
-<div id="disw"><label class="sub">Pembuang ubin (HU)</label><div class="chips" id="dis"></div></div>
-<label class="sub" style="margin-top:8px">Poin langsung kuartet (tertutup +6 / terbuka +3)</label>
-<div id="quads"></div>
-<label class="sub" style="margin-top:6px">Penalti: pemain pelanggar (+5 untuk tiga pemain lain)</label>
-<div class="chips" id="pen"></div>
-<button class="btn" id="save">Simpan permainan</button>
-<button class="btn s" id="draw">Catat seri (ubin dinding habis)</button>
+<label class="o"><input type="checkbox" id="closed"><span>Tangan tertutup<span class="sub">Otomatis dari kunci set (🔒/🔓); bisa diubah</span></span><span class="pt">+1</span></label></details>
+<div id="sets" class="sets"></div>
+<div class="hinfo" id="hinfo"></div>
+<div class="hl"><b>Papan ubin · <span id="hc">0</span> ubin</b><span><button class="lnk" id="hundo">BATAL</button><button class="lnk red" id="hclr">KOSONGKAN</button></span></div>
+<div id="hand" class="hand"></div>
+<div id="pal"></div>
+<details class="how" style="margin-top:12px"><summary>Manual &amp; lainnya</summary>
+<h2 style="margin-top:6px">Struktur</h2><div id="struct"></div>
+<h2 style="margin-top:12px">Kelompok khusus</h2>
+<div class="num"><span>Naga Merah (+2)</span><span class="st"><button data-k="nm" data-d="-1">−</button><b id="v_nm">0</b><button data-k="nm" data-d="1">+</button></span></div><div class="num"><span>Naga Putih/Hijau (+1)</span><span class="st"><button data-k="nl" data-d="-1">−</button><b id="v_nl">0</b><button data-k="nl" data-d="1">+</button></span></div><label class="o"><input type="checkbox" id="am"><span>Angin Meja (+1)</span></label><label class="o"><input type="checkbox" id="ad"><span>Angin Duduk (+1)</span></label><label class="o"><input type="checkbox" id="p28"><span>Pasangan angka 2 atau 8 (+1)</span></label><label class="o"><input type="checkbox" id="nof"><span>Tanpa bunga, naga, angin (+2)</span></label>
+<h2 style="margin-top:12px">Joker</h2>
+<div class="num"><span>Jumlah joker</span><span class="st"><button data-k="jk" data-d="-1">−</button><b id="v_jk">0</b><button data-k="jk" data-d="1">+</button></span></div><label class="o"><input type="checkbox" id="jp"><span>2 joker sebagai pasangan (+10)</span></label><label class="o"><input type="checkbox" id="jt"><span>3 joker sebagai trio (+20)</span></label><label class="o"><input type="checkbox" id="j4"><span>4 joker, menang langsung (+10)</span></label>
+<h2 style="margin-top:12px">Bunga</h2>
+<div class="num"><span>Bunga merah</span><span class="st"><button data-k="fr" data-d="-1">−</button><b id="v_fr">0</b><button data-k="fr" data-d="1">+</button></span></div><div class="num"><span>Bunga hitam</span><span class="st"><button data-k="fh" data-d="-1">−</button><b id="v_fh">0</b><button data-k="fh" data-d="1">+</button></span></div><div class="num"><span>Bunga sesuai kursi (+1)</span><span class="st"><button data-k="fs" data-d="-1">−</button><b id="v_fs">0</b><button data-k="fs" data-d="1">+</button></span></div>
+<h2 style="margin-top:12px">Poin langsung kuartet</h2><p class="note">Tertutup +6 / terbuka +3. Milik pemenang terisi otomatis dari kunci set.</p><div id="quads"></div>
+</details>
+<div hidden><div id="win"></div><div id="disw"><div id="dis"></div></div><div id="pen"></div><div id="way"><button data-v="zimo"></button></div><div id="bar"></div><button id="fab"></button><button id="draw"></button></div>
 <p class="note" id="msg"></p>
-</section></aside>
-</div><button class="fab" id="fab" type="button"></button></div>
+<div class="cbar"><button class="rec" id="save">KONFIRMASI TANGAN</button></div></div>
 
+<div id="wz" class="tab"></div>
 <div id="t3" class="tab on" style="display:none">
 <section><h2>Klasemen</h2><div class="scroll"><table id="rank"></table></div></section>
 <section><h2>Log permainan</h2><div class="scroll"><table id="log"></table></div>
@@ -249,7 +226,7 @@ function fillSel(){
 function chipOn(){["win","dis","pen"].forEach(function(id){[].forEach.call($(id).children,function(b){b.classList.toggle("on",+b.dataset.v===V[id])})})}
 function render(){
  var L=calc(),t=sum(L),ok=t>0&&t>=D.min,done=D.g.length>=8,dl=dealer();
- $("tot").textContent=t;$("fab").textContent=t+" poin"+(ok?" ✓":"");$("fab").className="fab "+(ok?"ok":"no");
+ $("tot").textContent=t;$("hn").textContent=(way==="zimo"?"Zi-Mo":"HU")+(on("wall")?" · dari dinding":"")+(on("closed")?" · tertutup":"");$("fab").textContent=t+" poin"+(ok?" ✓":"");$("fab").className="fab "+(ok?"ok":"no");
  $("badge").className="badge "+(ok?"ok":"no");
  $("badge").textContent=ok?"Sah untuk deklarasi":(t?"Di bawah minimum "+D.min+" poin":"Belum ada poin");
  $("lines").innerHTML=L.length?L.map(function(l){return '<li'+(l.x?' class="x"':'')+'><span>'+l.t+(l.x?' ('+l.x+')':'')+'</span><span>+'+l.p+'</span></li>'}).join(""):'<li><span>Pilih kombinasi tangan</span></li>';
@@ -298,23 +275,24 @@ function csv(){
 }
 var WC=["東","南","西","北"],WN=["Timur","Selatan","Barat","Utara"],V={win:0,dis:1,pen:-1},flash=null,coarse=matchMedia("(pointer:coarse)").matches;
 function tbl(){
- var dl=dealer(),tot=[0,0,0,0],n=D.g.length,last=D.g[n-1];
+ var dl=dealer(),tot=[0,0,0,0],n=D.g.length,last=D.g[n-1],tw=D.tw|0;
  D.g.forEach(function(g){g.s.forEach(function(v,i){tot[i]+=v})});
  for(var i=0;i<4;i++){
-  var w=(i-dl+4)%4,rec=D.g.slice(-4,-1).reverse().map(function(g){return "+"+g.s[i]});
-  $("s"+i).className="seat "+"brtl"[i]+(i===dl?" dealer":"");
-  $("s"+i).innerHTML='<div class="w'+(w?'':' e')+'">'+WC[w]+'<small>'+WN[w]+(i===dl?' · Tuan Rumah':'')+'</small></div><input class="nm" id="n'+i+'" value="'+esc(D.p[i])+'" maxlength="24"'+(coarse?' readonly':'')+' aria-label="Nama pemain '+(i+1)+'"><div class="sc">'+tot[i]+'</div><div class="dl'+(flash?' new':'')+'">'+(last?'+'+last.s[i]:'–')+'</div><small>poin terakhir'+(rec.length?'<br>sebelumnya '+rec.join(" "):'')+'</small>';
+  var w=(i-dl+4)%4;
+  $("s"+i).className="sc2"+(i===dl?" dealer":"")+(i%2?"":" wide");
+  $("s"+i).innerHTML='<div class="sl">'+(i===dl?'<div class="dtag">TUAN RUMAH</div>':'')+'<div class="nm2">'+esc(D.p[i]).toUpperCase()+'</div><div class="seatn">Kursi '+(i+1)+'</div><div class="scr">'+tot[i]+(last?'<small>+'+last.s[i]+'</small>':'')+'</div></div><div class="sr"><div class="wch">'+WC[w]+'</div><span>'+WN[w].toUpperCase()+'</span></div>';
  }
- $("gm").textContent=n>=8?"Babak selesai":"Permainan "+(n+1)+" / 8";
- $("gd").textContent="Tuan Rumah: "+D.p[dl];
- $("go").textContent=n>=8?"Lihat klasemen":"Mulai permainan";
+ $("gm").textContent=n>=8?"Babak selesai":"Permainan "+(n+1)+" dari 8";
+ $("go").textContent=n>=8?"LIHAT KLASEMEN":"CATAT PERMAINAN";
+ $("twc").textContent=WC[tw];$("twl").textContent=WN[tw].toUpperCase();
  $("toast").textContent=flash||"";$("toast").style.display=flash?"block":"none";
+ $("hist").innerHTML=n?D.g.slice().reverse().map(function(g){var h=g.w<0?"Seri":esc(D.p[g.w])+(g.way==="zimo"?" Zi-Mo":" HU")+" · "+g.pts+" poin";return'<div class="hi" title="'+esc(g.det)+'"><div class="hn">'+g.n+'</div><div><b>'+h+'</b><small>'+g.s.map(function(v,i){return esc(D.p[i])+" +"+v}).join(" · ")+'</small></div></div>'}).join(""):'<p class="note" style="text-align:center">Belum ada permainan.</p>';
 }
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;V[b.dataset.c]=+b.dataset.v;if(V.dis===V.win)V.dis=(V.win+1)%4;chipOn();if(b.dataset.c==="win"){analyze();render()}});
 document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("nm")){var i=+t.id.slice(1);D.p[i]=t.value.trim()||"Pemain "+(i+1);t.value=D.p[i];store()}});
 document.addEventListener("click",function(e){var t=e.target;if(t.classList&&t.classList.contains("nm")&&t.readOnly){var i=+t.id.slice(1),v=prompt("Nama pemain "+(i+1),D.p[i]);if(v!==null){D.p[i]=v.trim()||"Pemain "+(i+1);store();tbl();fillSel()}}});
 $("fab").onclick=function(){$("tot").scrollIntoView({behavior:"smooth"})};
-var X=null,H=[],FL=[];
+var X=null,H=[],FL=[],OPEN=[],W="who";
 function tc(t){return t<27?"c"+(t/9|0):t<31?"c3":t<34?"c"+(t-31):"cj"}
 var NUM="一二三四五六七八九",FNT='font-family="Noto Serif CJK SC,Noto Serif SC,SimSun,Songti SC,serif"',KC=["#1a4f9c","#1f7a3d","#c0302b"];
 var CP=[0,[[15,20,9]],[[15,11,6],[15,29,6]],[[8,9,5],[15,20,5],[22,31,5]],[[9,12,5.5],[21,12,5.5],[9,28,5.5],[21,28,5.5]],[[8,10,4.5],[22,10,4.5],[15,20,4.5],[8,30,4.5],[22,30,4.5]],[[9,9,4.5],[21,9,4.5],[9,20,4.5],[21,20,4.5],[9,31,4.5],[21,31,4.5]],[[7,7,3.8],[15,10,3.8],[23,13,3.8],[9,26,3.8],[21,26,3.8],[9,34,3.8],[21,34,3.8]],[[9,7,3.8],[21,7,3.8],[9,16,3.8],[21,16,3.8],[9,25,3.8],[21,25,3.8],[9,34,3.8],[21,34,3.8]],[[7,9,3.8],[15,9,3.8],[23,9,3.8],[7,20,3.8],[15,20,3.8],[23,20,3.8],[7,31,3.8],[15,31,3.8],[23,31,3.8]]];
@@ -337,7 +315,7 @@ function tn(t){return t<27?(t%9+1)+["萬","索","筒"][t/9|0]:t<31?"東南西北
 function handTxt(){return H.map(tn).join(" ")+(FL.length?" + bunga "+FL.map(function(i){return"春夏秋冬梅蘭菊竹"[i]}).join(""):"")}
 function pal(){var h='';["Aksara","Bambu","Koin"].forEach(function(n,s){h+='<div class="tgl">'+n+'</div><div class="tr">';for(var i=0;i<9;i++){var t=s*9+i;h+='<button class="tb" data-t="'+t+'">'+tg(t)+'</button>'}h+='</div>'});h+='<div class="tgl">Angin, Naga &amp; Joker</div><div class="tr c4">';[27,28,29,30,31,32,33,34].forEach(function(t){h+='<button class="tb" data-t="'+t+'">'+tg(t)+'</button>'});h+='</div><div class="tgl">Bunga (ketuk untuk memilih): merah 春夏秋冬, hitam 梅蘭菊竹</div><div class="tr c4">';for(var i=0;i<8;i++)h+='<button class="tb fl" data-f="'+i+'">'+fl(i)+'</button>';$("pal").innerHTML=h+'</div>'}
 function drawHand(){H.sort(function(a,b){return a-b});$("hc").textContent=H.length;[].forEach.call(document.querySelectorAll(".fl"),function(b){b.classList.toggle("sel",FL.indexOf(+b.dataset.f)>=0)});$("hand").innerHTML=H.length?H.map(function(t,i){return'<button class="ht '+tc(t)+'" data-i="'+i+'">'+tg(t)+'</button>'}).join(""):'<span class="note">Belum ada ubin</span>'}
-function hchg(){drawHand();analyze();render()}
+function hchg(){OPEN=[];drawHand();analyze();render()}
 var GT=[],GQ=[],GS=[],PR=[],ALL,CAND=[];
 (function(){var i,s;for(i=0;i<34;i++){GT.push({t:"t",id:i,x:[i,i,i]});GQ.push({t:"q",id:i,x:[i,i,i,i]});PR.push({t:"p",id:i,x:[i,i]})}for(s=0;s<3;s++)for(i=0;i<7;i++){var b=s*9+i;GS.push({t:"s",id:b,x:[b,b+1,b+2]})}ALL=GT.concat(GQ,GS,PR);for(i=0;i<34;i++)CAND[i]=ALL.filter(function(d){return d.x.indexOf(i)>=0})})();
 function dec(c,J,k,pc,cur,cb,q){
@@ -373,10 +351,10 @@ function isOrph(c){var d=0,i;for(i=0;i<34;i++){if(c[i]&&RO.indexOf(i)<0)return f
 function isGate(c){var B=[3,1,1,1,1,1,1,1,3];for(var s=0;s<3;s++){var ok=true,i,e;for(i=0;i<34;i++)if(c[i]&&(i>26||(i/9|0)!==s)){ok=false;break}if(!ok)continue;for(e=0;e<9;e++){var g=true;for(i=0;i<9;i++)if(c[s*9+i]>B[i]+(i===e?1:0)){g=false;break}if(g)return true}}return false}
 function best(){
  var c=[],J=0,i,n0=H.length,q=n0-14,res=null;for(i=0;i<34;i++)c[i]=0;H.forEach(function(t){t===34?J++:c[t]++});
- function cons(f){var t=score(f);if(!res||t>res.t)res={f:f,t:t}}
+ function cons(f,cur){var t=score(f);if(!res||t>res.t)res={f:f,t:t,cur:cur&&cur.slice()}}
  if(n0>=14&&n0<=18){
-  dec(c,J,4,1,[],function(cur){if(cur.filter(function(e){return e.d.t==="q"}).length===q)cons(flags(cur,false))},q);
-  if(n0===14){dec(c,J,0,7,[],function(cur){cons(flags(cur,true))},0);
+  dec(c,J,4,1,[],function(cur){if(cur.filter(function(e){return e.d.t==="q"}).length===q)cons(flags(cur,false),cur)},q);
+  if(n0===14){dec(c,J,0,7,[],function(cur){cons(flags(cur,true),cur)},0);
    if(isOrph(c))cons({s14:1,jk:J});
    if(isGate(c))cons({s15:1,jk:J,nof:!(N.fr+N.fh)})}
  }
@@ -385,9 +363,10 @@ function best(){
 function analyze(){
  var el=$("hinfo");el.className="hinfo";if(FL.length)syncFl();
  var ids=S.map(function(s){return s[0]}).concat(["am","ad","p28","nof","jp","jt","j4"]);
- if(!H.length){el.textContent="Masukkan ubin untuk dihitung otomatis, atau isi poin secara manual di bawah.";return}
- var r=best(),f=r?r.f:null;
+ if(!H.length){drawSets(null);el.textContent="Pilih ubin di papan ubin untuk menghitung otomatis.";return}
+ $("closed").checked=!OPEN.some(Boolean);var r=best(),f=r?r.f:null;drawSets(r);
  ids.forEach(function(i){$(i).checked=!!(f&&f[i])});
+ if(r&&r.cur){var qc=0,qo=0;r.cur.filter(function(e){return e.d.t!=="p"}).forEach(function(e,i){if(e.d.t==="q"){OPEN[i]?qo++:qc++}});$("qc"+V.win).value=qc;$("qo"+V.win).value=qo}
  N.nm=f&&f.nm||0;N.nl=f&&f.nl||0;N.jk=f?f.jk||0:H.filter(function(t){return t===34}).length;
  if(!f){el.className="hinfo bad";el.textContent=H.length<14?"Ubin "+H.length+" dari 14: lanjutkan memilih (tambah 1 untuk tiap kuartet).":"Belum membentuk tangan menang (4 kelompok + 1 pasang, 7 pasangan, atau tangan khusus).";return}
  var nm=S.filter(function(s){return f[s[0]]}).map(function(s){return s[1]});if(f.j4)nm=["4 Joker (menang langsung)"];
@@ -398,23 +377,51 @@ document.addEventListener("click",function(e){var b=e.target.closest("button");i
  else if(b.classList.contains("tb")){var t=+b.dataset.t;if(H.length<18&&H.filter(function(x){return x===t}).length<4)H.push(t);hchg()}
  else if(b.classList.contains("ht")){H.splice(+b.dataset.i,1);hchg()}
  else if(b.id==="hundo"){H.pop();hchg()}else if(b.id==="hclr"){H=[];hchg()}});
+document.addEventListener("click",function(e){var c=e.target.closest(".sc2");if(!c)return;var i=+c.id.slice(1),v=prompt("Nama pemain "+(i+1),D.p[i]);if(v!==null){D.p[i]=v.trim()||"Pemain "+(i+1);store();tbl();fillSel()}});
+function drawSets(r){var el=$("sets");if(!r||!r.cur){el.innerHTML="";return}
+ var g=r.cur.filter(function(e){return e.d.t!=="p"}),p=r.cur.filter(function(e){return e.d.t==="p"}),h='';
+ function ts(e){return'<div class="sts">'+e.d.x.map(function(t){return'<div class="ht">'+tg(t)+'</div>'}).join("")+'</div>'}
+ g.forEach(function(e,i){h+='<div class="set'+(OPEN[i]?' open':'')+'">'+ts(e)+'<button class="lock" data-o="'+i+'">'+(OPEN[i]?'🔓 TERBUKA':'🔒 TERTUTUP')+'</button></div>'});
+ p.forEach(function(e){h+='<div class="set pr">'+ts(e)+'<span class="cap">PASANGAN</span></div>'});
+ el.innerHTML=h}
+function pcards(list,attr){return'<div class="wg">'+list.map(function(i){var w=(i-dealer()+4)%4;return'<button class="pc" '+attr+'="'+i+'"><div class="tb" style="width:62px;margin:0 auto 8px">'+tg(27+w)+'</div><b>'+esc(D.p[i])+'</b></button>'}).join("")+'</div>'}
+function hdr(t,b){return'<div class="wh"><button class="bk" data-b="'+b+'" aria-label="Kembali">‹</button><h2>'+t+'</h2></div>'}
+function wiz(st){W=st;var h='',all=[0,1,2,3];
+ if(st==="who")h=hdr("SIAPA YANG MENANG?","t1")+(V.pen>=0?'<div class="banner">Penalti dicatat untuk '+esc(D.p[V.pen])+' (+5 untuk pemain lain)</div>':'')+pcards(all,"data-w")+'<div class="or"><span>atau</span></div><button class="soft big" id="wdraw">Seri</button><button class="soft" id="wfalse">Salah menang / salah panggil</button>';
+ else if(st==="false")h=hdr("SIAPA YANG SALAH?","who")+pcards(all,"data-p");
+ else if(st==="method")h=hdr("CARA MENANG","who")+'<button class="mc" data-m="zimo">Menang Sendiri (自摸)</button><button class="mc" data-m="hu">Dari Buangan (出沖)</button>';
+ else h=hdr("SIAPA YANG MEMBUANG?","method")+pcards(all.filter(function(i){return i!==V.win}),"data-d");
+ $("wz").innerHTML=h;tab("wz")}
+function openHand(){var dl=dealer();OPEN=[];
+ $("hs").textContent=D.p[V.win]+" · "+(way==="zimo"?"Menang sendiri":"HU dari "+D.p[V.dis]);
+ $("rw").innerHTML=tg(27+(D.tw|0));$("sw").innerHTML=tg(27+((V.win-dl+4)%4));
+ $("msg").textContent="";analyze();render();tab("t2")}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+ if(d.b){if(d.b==="hand")wiz(way==="hu"?"disc":"method");else if(d.b==="t1")tab("t1");else wiz(d.b)}
+ else if(d.w!==undefined){V.win=+d.w;V.dis=(V.win+1)%4;wiz("method")}
+ else if(d.p!==undefined){V.pen=+d.p;wiz("who")}
+ else if(d.m){way=d.m;if(way==="hu")wiz("disc");else openHand()}
+ else if(d.d!==undefined){V.dis=+d.d;openHand()}
+ else if(d.o!==undefined){OPEN[+d.o]=!OPEN[+d.o];analyze();render()}
+ else if(b.id==="wdraw")record(true);
+ else if(b.id==="wfalse")wiz("false")});
 function names(){D.p=[0,1,2,3].map(function(i){return $("n"+i).value.trim()||"Pemain "+(i+1)})}
 function tab(t){[].forEach.call(document.querySelectorAll(".tab"),function(e){e.style.display=e.id===t?"block":"none"});
  [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.t===t)});
- if(t==="t3")draw3();if(t==="t1")tbl();if(t==="t2"){fillSel();render()}window.scrollTo(0,0)}
+ if(t==="t3")draw3();if(t==="t1")tbl();if(t==="t2"){fillSel();render()}$("nav").style.display=(t==="t1"||t==="t3")?"flex":"none";window.scrollTo(0,0)}
 function seg(el,fn){el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(el.children,function(x){x.classList.remove("on")});b.classList.add("on");fn(b.dataset.v)})}
 $("nav").onclick=function(e){var b=e.target.closest("button");if(b)tab(b.dataset.t)};
 seg($("lvl"),function(v){D.min=+v;store()});
-seg($("tw"),function(v){D.tw=+v;store();if(H.length){analyze();render()}});
+seg($("tw"),function(v){D.tw=+v;store();tbl();if(H.length){analyze();render()}});
 seg($("way"),function(v){way=v;render()});
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;N[k]=Math.max(0,Math.min(MX[k],N[k]+(+b.dataset.d)));render()});
 document.addEventListener("change",function(e){if(e.target.closest("#t2"))render()});
-$("go").onclick=function(){tab(D.g.length>=8?"t3":"t2")};
-$("newround").onclick=function(){if(confirm("Hapus semua log dan mulai babak baru? Ekspor CSV dulu jika perlu.")){D.g=[];store();reset();draw3()}};
+$("go").onclick=function(){D.g.length>=8?tab("t3"):(reset(),wiz("who"))};
+$("newround").onclick=function(){if(confirm("Hapus semua log dan mulai babak baru? Ekspor CSV dulu jika perlu.")){D.g=[];store();reset();draw3();tbl()}};
 $("save").onclick=function(){record(false)};
 $("draw").onclick=function(){record(true)};
-$("undo").onclick=function(){if(D.g.length&&confirm("Hapus permainan terakhir?")){D.g.pop();store();draw3();render()}};
-$("csv").onclick=csv;
+$("undo").onclick=function(){if(D.g.length&&confirm("Hapus permainan terakhir?")){D.g.pop();store();draw3();render();tbl()}};
+$("csv").onclick=csv;$("undo2").onclick=$("undo").onclick;$("fin").onclick=function(){tab("t3")};$("cfg").onclick=function(){var p=$("cfgp");p.style.display=p.style.display==="none"?"block":"none"};
 [].forEach.call($("lvl").children,function(b){b.classList.toggle("on",+b.dataset.v===D.min)});
 [].forEach.call($("tw").children,function(b){b.classList.toggle("on",+b.dataset.v===(D.tw|0))});
 pal();drawHand();analyze();V.win=dealer();V.dis=(V.win+1)%4;tab("t1");render();draw3();
