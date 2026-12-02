@@ -83,6 +83,16 @@ tr.tot td{font-weight:700;border-top:2px solid var(--green)}
 .fab.ok{background:var(--green);color:var(--card)}.fab.no{background:#a3262a;color:#fff}
 @media(min-width:860px){.fab{display:none}}
 @media(prefers-reduced-motion:reduce){.dl.new,.toast{animation:none}}
+.tgl{font-size:12px;color:var(--mute);margin:8px 0 3px}.tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px;max-width:300px}.tr.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb,.ht{border:1px solid #b9b197;background:linear-gradient(#fffef9,#efe9d4);border-radius:5px;display:block;cursor:pointer;padding:2px;box-shadow:0 3px 0 #2f9e5b,0 5px 4px rgba(0,0,0,.25);margin-bottom:4px}.tb svg,.ht svg{display:block;width:100%;height:100%}
+.tb{flex:1;min-width:0;aspect-ratio:3/4}.ht{width:34px;height:45px}
+.tb b,.ht b{font-size:18px;line-height:1}.tb i,.ht i{font-style:normal;font-size:9px;line-height:1.2;font-family:"Segoe UI",sans-serif}
+.tb:active,.ht:active{transform:translateY(3px);box-shadow:0 0 0 #2f9e5b}.tb.sel{outline:3px solid var(--gold);transform:translateY(-3px)}
+.c0{color:#a3262a}.c1{color:#1f7a3d}.c2{color:#1a4f9c}.c3{color:#1b2a5e}.cj{color:#a3262a;border-color:#a3262a}
+.hand{display:flex;flex-wrap:wrap;gap:4px;min-height:54px;padding:8px;border:1px dashed var(--line);border-radius:8px;margin:6px 0}
+.hl{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:10px;gap:6px}
+.mini{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hinfo{font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--green2);color:var(--green)}.hinfo.bad{background:var(--red2);color:var(--red)}
 body{overflow-x:hidden}button{touch-action:manipulation}
 .seat{overflow:hidden}.seat input{display:block;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}.gm{white-space:nowrap}.seat input[readonly]{cursor:pointer}
 @media(max-width:859px){
@@ -125,6 +135,7 @@ th,td{padding:6px 4px;font-size:13px}
 <section><h2>Pengaturan meja</h2>
 <p class="note" style="margin:0 0 8px">Ketuk nama di meja untuk mengganti. Angin kursi mengikuti Tuan Rumah (Timur), berputar searah kursi.</p>
 <div class="seg" id="lvl" style="display:inline-flex"><button data-v="0">Pemula (tanpa minimum)</button><button data-v="5">Lanjutan (minimum 5)</button></div>
+<p class="note" style="margin:10px 0 4px">Angin meja</p><div class="seg" id="tw" style="display:inline-flex"><button data-v="0">東 Timur</button><button data-v="1">南 Selatan</button><button data-v="2">西 Barat</button><button data-v="3">北 Utara</button></div>
 <button class="btn d" id="newround">Babak baru (hapus log)</button>
 <p class="note">Satu babak = 8 permainan. Data tersimpan otomatis di browser ini.</p>
 </section></div>
@@ -133,12 +144,18 @@ th,td{padding:6px 4px;font-size:13px}
 <div class="banner" id="bar"></div>
 <div class="grid">
 <div>
+<section><h2>Masukkan ubin kemenangan</h2>
+<p class="note" style="margin:0 0 4px">Ketuk ubin untuk menambah, ketuk ubin di tangan untuk menghapus. 14 ubin (4 kelompok + 1 pasang), tambah 1 untuk tiap kuartet. Joker menggantikan ubin apa pun. Tangan Tertutup dan Menang dari Dinding tetap diisi manual.</p>
+<div id="pal"></div>
+<div class="hl"><b>Tangan: <span id="hc">0</span> ubin</b><span><button class="mini" id="hundo">Batal</button> <button class="mini" id="hclr">Kosongkan</button></span></div>
+<div id="hand" class="hand"></div><div class="hinfo" id="hinfo"></div>
+</section>
 <section><h2>Cara menang</h2>
 <div class="seg" id="way" style="display:inline-flex;margin-bottom:6px"><button data-v="zimo" class="on">Zi-Mo</button><button data-v="hu">HU (buangan)</button></div>
 <label class="o"><input type="checkbox" id="closed"><span>Tangan tertutup<span class="sub">Tidak pernah ambil buangan, kecuali ubin kemenangan terakhir</span></span><span class="pt">+1</span></label>
 <label class="o"><input type="checkbox" id="wall"><span>Menang dari dinding seluruhnya<span class="sub">Menggantikan Zi-Mo dan Tangan Tertutup</span></span><span class="pt">+3</span></label>
 </section>
-<section><h2>Struktur kemenangan</h2><p class="note" style="margin:0 0 4px">Poin kedua (tanpa joker) otomatis dipakai jika joker = 0.</p><div id="struct"></div></section>
+<section><h2>Struktur kemenangan</h2><p class="note" style="margin:0 0 4px">Terisi otomatis dari ubin di atas (bisa diubah manual). Poin kedua (tanpa joker) dipakai jika joker = 0.</p><div id="struct"></div></section>
 <section><h2>Kelompok khusus</h2>
 <div class="num"><span>Naga Merah (trio/kuartet) <b class="pt">+2</b></span><span class="st"><button data-k="nm" data-d="-1">−</button><b id="v_nm">0</b><button data-k="nm" data-d="1">+</button></span></div>
 <div class="num"><span>Naga Putih/Hijau <b class="pt">+1</b></span><span class="st"><button data-k="nl" data-d="-1">−</button><b id="v_nl">0</b><button data-k="nl" data-d="1">+</button></span></div>
@@ -190,25 +207,25 @@ var N={nm:0,nl:0,jk:0,fr:0,fh:0,fs:0},MX={nm:4,nl:8,jk:4,fr:4,fh:4,fs:2},way="zi
 var D={p:["Pemain 1","Pemain 2","Pemain 3","Pemain 4"],min:5,g:[]};
 try{var r=localStorage.getItem("poin108");if(r)D=JSON.parse(r)}catch(e){}
 function $(i){return document.getElementById(i)}
-function on(i){return $(i).checked}
+function on(i){return X?!!X.c[i]:$(i).checked}
 function store(){try{localStorage.setItem("poin108",JSON.stringify(D))}catch(e){}}
 function dealer(){var d=0;D.g.forEach(function(g){if(g.w!==d)d=(d+1)%4});return d}
 $("struct").innerHTML=S.map(function(s){return '<label class="o"><input type="checkbox" id="'+s[0]+'"><span>'+s[1]+'</span><span class="pt">+'+s[2]+(s[2]!==s[3]?' / +'+s[3]:'')+'</span></label>'}).join("");
 $("quads").innerHTML='<div class="pl" style="font-size:12px;color:var(--mute)"><span></span><span></span><span>Tutup</span><span>Buka</span></div>'+[0,1,2,3].map(function(i){return '<div class="pl"><span>'+(i+1)+'</span><span id="qn'+i+'"></span><input type="number" id="qc'+i+'" min="0" max="4" value="0"><input type="number" id="qo'+i+'" min="0" max="4" value="0"></div>'}).join("");
 
-function calc(){
- var L=[],jk=N.jk,nj=jk===0;
+function calc(){var n=X?X.n:N;
+ var L=[],jk=n.jk,nj=jk===0;
  function add(t,p,x){L.push({t:t,p:p,x:x||null})}
  if(on("j4")&&jk===4){add("4 Joker (menang langsung)",10);return L}
- if(N.fr===4&&N.fh===4){add("8 Bunga Lengkap (menang langsung)",10);return L}
+ if(n.fr===4&&n.fh===4){add("8 Bunga Lengkap (menang langsung)",10);return L}
  var sel={};S.forEach(function(s){sel[s[0]]=on(s[0])});
  var dragX=sel.s9||sel.s10,windX=sel.s10||sel.s12||sel.s13;
  S.forEach(function(s){if(sel[s[0]])add(s[1]+(s[2]!==s[3]?(nj?" (tanpa joker)":" (dengan joker)"):""),nj?s[3]:s[2],s[0]==="s2"&&(sel.s10||sel.s13||sel.s16)?"tidak digabung dengan struktur terpilih":null)});
  if(on("wall")){add("Menang dari dinding seluruhnya",3);if(way==="zimo")add("Zi-Mo",1,"digantikan poin dinding");if(on("closed"))add("Tangan tertutup",1,"digantikan poin dinding")}
  else{if(way==="zimo")add("Zi-Mo",1);if(on("closed"))add("Tangan tertutup",1)}
  var dx=dragX?"tidak digabung dengan struktur terpilih":null,wx=windX?"tidak digabung dengan struktur angin":null;
- if(N.nm)add("Naga Merah ×"+N.nm,2*N.nm,dx);
- if(N.nl)add("Naga Putih/Hijau ×"+N.nl,N.nl,dx);
+ if(n.nm)add("Naga Merah ×"+n.nm,2*n.nm,dx);
+ if(n.nl)add("Naga Putih/Hijau ×"+n.nl,n.nl,dx);
  if(on("am"))add("Angin Meja",1,wx);
  if(on("ad"))add("Angin Duduk",1,wx);
  if(on("p28"))add("Pasangan angka 2/8",1,(sel.s7||on("jp"))?"tidak digabung dengan Tujuh Pasangan/Pasangan Joker":null);
@@ -218,9 +235,9 @@ function calc(){
  if(jp)add("Pasangan Joker",10);
  if(jk>0)add("Joker ×"+jk,jk,(jt||jp)?"tidak digabung dengan Pasangan/Trio Joker":null);
  if(nj)add("Tanpa Joker",2,sel.s7?"tidak digabung dengan Tujuh Pasangan":null);
- if(N.fr===4)add("4 Bunga Merah",7);else if(N.fr)add("Bunga merah ×"+N.fr,N.fr);
- if(N.fh===4)add("4 Bunga Hitam",3);
- if(N.fs)add("Bunga sesuai kursi ×"+N.fs,N.fs,(N.fr===4||N.fh===4)?"tidak digabung dengan 4 bunga":null);
+ if(n.fr===4)add("4 Bunga Merah",7);else if(n.fr)add("Bunga merah ×"+n.fr,n.fr);
+ if(n.fh===4)add("4 Bunga Hitam",3);
+ if(n.fs)add("Bunga sesuai kursi ×"+n.fs,n.fs,(n.fr===4||n.fh===4)?"tidak digabung dengan 4 bunga":null);
  return L}
 function sum(L){var t=0;L.forEach(function(l){if(!l.x)t+=l.p});return t}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -245,7 +262,7 @@ function reset(){
  [].forEach.call(document.querySelectorAll("#t2 input[type=checkbox]"),function(c){c.checked=false});
  for(var k in N)N[k]=0;
  [0,1,2,3].forEach(function(i){$("qc"+i).value=0;$("qo"+i).value=0});
- V.pen=-1;V.win=dealer();V.dis=(V.win+1)%4;fillSel();$("msg").textContent="";render();
+ V.pen=-1;V.win=dealer();V.dis=(V.win+1)%4;fillSel();$("msg").textContent="";H=[];FL=[];drawHand();analyze();render();
 }
 function record(draw){
  var L=calc(),t=sum(L),w=draw?-1:V.win,d=V.dis,pen=V.pen;
@@ -260,7 +277,7 @@ function record(draw){
  }
  for(var i=0;i<4;i++){q[i]=(+$("qc"+i).value||0)*6+(+$("qo"+i).value||0)*3;s[i]+=q[i]}
  if(pen>=0)for(var i=0;i<4;i++)if(i!==pen)s[i]+=5;
- D.g.push({n:D.g.length+1,dl:dealer(),w:w,way:draw?"":way,d:way==="hu"&&!draw?d:-1,pts:draw?0:t,s:s,pen:pen,det:draw?"Seri":L.filter(function(l){return!l.x}).map(function(l){return l.t+" +"+l.p}).join("; ")});
+ D.g.push({n:D.g.length+1,dl:dealer(),w:w,way:draw?"":way,d:way==="hu"&&!draw?d:-1,pts:draw?0:t,s:s,pen:pen,det:draw?"Seri":(H.length?"Ubin: "+handTxt()+" | ":"")+L.filter(function(l){return!l.x}).map(function(l){return l.t+" +"+l.p}).join("; ")});
  var m=draw?"Seri: ubin dinding habis":D.p[w]+" menang "+(way==="zimo"?"Zi-Mo":"HU")+" dengan "+t+" poin, skor +"+s[w];
  store();reset();draw3();flash=m;tab("t1");setTimeout(function(){flash=null;$("toast").style.display="none"},5000);
 }
@@ -293,10 +310,94 @@ function tbl(){
  $("go").textContent=n>=8?"Lihat klasemen":"Mulai permainan";
  $("toast").textContent=flash||"";$("toast").style.display=flash?"block":"none";
 }
-document.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;V[b.dataset.c]=+b.dataset.v;if(V.dis===V.win)V.dis=(V.win+1)%4;chipOn()});
+document.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;V[b.dataset.c]=+b.dataset.v;if(V.dis===V.win)V.dis=(V.win+1)%4;chipOn();if(b.dataset.c==="win"){analyze();render()}});
 document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("nm")){var i=+t.id.slice(1);D.p[i]=t.value.trim()||"Pemain "+(i+1);t.value=D.p[i];store()}});
 document.addEventListener("click",function(e){var t=e.target;if(t.classList&&t.classList.contains("nm")&&t.readOnly){var i=+t.id.slice(1),v=prompt("Nama pemain "+(i+1),D.p[i]);if(v!==null){D.p[i]=v.trim()||"Pemain "+(i+1);store();tbl();fillSel()}}});
 $("fab").onclick=function(){$("tot").scrollIntoView({behavior:"smooth"})};
+var X=null,H=[],FL=[];
+function tc(t){return t<27?"c"+(t/9|0):t<31?"c3":t<34?"c"+(t-31):"cj"}
+var NUM="一二三四五六七八九",FNT='font-family="Noto Serif CJK SC,Noto Serif SC,SimSun,Songti SC,serif"',KC=["#1a4f9c","#1f7a3d","#c0302b"];
+var CP=[0,[[15,20,9]],[[15,11,6],[15,29,6]],[[8,9,5],[15,20,5],[22,31,5]],[[9,12,5.5],[21,12,5.5],[9,28,5.5],[21,28,5.5]],[[8,10,4.5],[22,10,4.5],[15,20,4.5],[8,30,4.5],[22,30,4.5]],[[9,9,4.5],[21,9,4.5],[9,20,4.5],[21,20,4.5],[9,31,4.5],[21,31,4.5]],[[7,7,3.8],[15,10,3.8],[23,13,3.8],[9,26,3.8],[21,26,3.8],[9,34,3.8],[21,34,3.8]],[[9,7,3.8],[21,7,3.8],[9,16,3.8],[21,16,3.8],[9,25,3.8],[21,25,3.8],[9,34,3.8],[21,34,3.8]],[[7,9,3.8],[15,9,3.8],[23,9,3.8],[7,20,3.8],[15,20,3.8],[23,20,3.8],[7,31,3.8],[15,31,3.8],[23,31,3.8]]];
+var BP=[0,0,[[15,11],[15,29]],[[15,10],[9,29],[21,29]],[[9,11],[21,11],[9,29],[21,29]],[[8,10],[22,10],[15,20],[8,30],[22,30]],[[9,8],[21,8],[9,20],[21,20],[9,32],[21,32]],[[15,7],[8,19],[15,19],[22,19],[8,31],[15,31],[22,31]],[[9,6],[21,6],[9,15],[21,15],[9,24],[21,24],[9,33],[21,33]],[[7,8],[15,8],[23,8],[7,20],[15,20],[23,20],[7,32],[15,32],[23,32]]],BH=[0,0,10,10,10,10,9,9,7,9];
+var BIRD='<ellipse cx="15" cy="24" rx="7" ry="9" fill="#1f7a3d"/><circle cx="15" cy="12" r="4.5" fill="#c0302b"/><path d="M19 12L25 14L19 15Z" fill="#e8a800"/><path d="M12 31L9 38M18 31L21 38" stroke="#c0302b" stroke-width="1.5"/>';
+function tg(t){
+ var b='<svg viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg">',n=t%9+1,s='';
+ if(t<9)s='<text x="15" y="15" font-size="13" text-anchor="middle" fill="#1b2a5e" '+FNT+'>'+NUM[t]+'</text><text x="15" y="35" font-size="16" text-anchor="middle" fill="#c0302b" '+FNT+'>萬</text>';
+ else if(t<18){if(n===1)s=BIRD;else BP[n].forEach(function(p,i){var red=(n===5&&i===2)||(n===7&&!i)||(n===9&&i%3===1);s+='<rect x="'+(p[0]-1.8)+'" y="'+(p[1]-BH[n]/2)+'" width="3.6" height="'+BH[n]+'" rx="1.6" fill="'+(red?"#c0302b":"#1f7a3d")+'"/><rect x="'+(p[0]-1.8)+'" y="'+(p[1]-.6)+'" width="3.6" height="1.2" fill="#fff" opacity=".6"/>'})}
+ else if(t<27)CP[n].forEach(function(p,i){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="#fff" stroke="'+KC[i%3]+'" stroke-width="1.3"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]*.5+'" fill="'+KC[(i+1)%3]+'"/>'});
+ else if(t<31)s='<text x="15" y="26" font-size="22" text-anchor="middle" fill="#1b2a5e" '+FNT+'>'+"東南西北"[t-27]+'</text><text x="15" y="36" font-size="5" text-anchor="middle" fill="#1b2a5e" font-family="sans-serif" font-weight="700">'+["EAST","SOUTH","WEST","NORTH"][t-27]+'</text>';
+ else if(t<33)s='<text x="15" y="28" font-size="24" text-anchor="middle" fill="'+(t===31?"#c0302b":"#1f7a3d")+'" '+FNT+'>'+"中發"[t-31]+'</text>';
+ else if(t===33)s='<rect x="7" y="9" width="16" height="22" rx="3" fill="none" stroke="#2a8fd6" stroke-width="2"/><rect x="10" y="12" width="10" height="16" rx="1.5" fill="none" stroke="#2a8fd6" stroke-width="1"/>';
+ else s='<text x="15" y="27" font-size="24" font-weight="700" text-anchor="middle" fill="#c0302b" font-family="Georgia,serif">J</text><text x="15" y="36" font-size="5" text-anchor="middle" fill="#c0302b" font-family="sans-serif" font-weight="700">JOKER</text>';
+ return b+s+'</svg>'}
+function fl(i){var r=i<4,c=r?"#e0463a":"#2b3358",ch=(r?"春夏秋冬":"梅蘭菊竹")[i%4];
+ return'<svg viewBox="0 0 30 40" xmlns="http://www.w3.org/2000/svg"><text x="3" y="9" font-size="8" fill="'+c+'" font-family="sans-serif" font-weight="700">'+(i%4+1)+'</text><text x="27" y="10" font-size="9" fill="'+c+'" text-anchor="end" '+FNT+'>'+ch+'</text><path d="M15 38C15 31 13 27 15 22" stroke="#2c8a4b" stroke-width="1.6" fill="none"/><path d="M15 33C10 32 8 29 8 29C11 28 14 30 15 33Z" fill="#2c8a4b"/>'+[0,72,144,216,288].map(function(a){return'<circle cx="'+(15+6*Math.sin(a*Math.PI/180)).toFixed(1)+'" cy="'+(20-6*Math.cos(a*Math.PI/180)).toFixed(1)+'" r="4.2" fill="'+c+'"/>'}).join("")+'<circle cx="15" cy="20" r="3" fill="#f2c230"/></svg>'}
+function syncFl(){N.fr=FL.filter(function(i){return i<4}).length;N.fh=FL.length-N.fr;var sw=(V.win-dealer()+4)%4;N.fs=FL.filter(function(i){return i%4===sw}).length}
+function tn(t){return t<27?(t%9+1)+["萬","索","筒"][t/9|0]:t<31?"東南西北"[t-27]:t<34?"中發白"[t-31]:"J"}
+function handTxt(){return H.map(tn).join(" ")+(FL.length?" + bunga "+FL.map(function(i){return"春夏秋冬梅蘭菊竹"[i]}).join(""):"")}
+function pal(){var h='';["Aksara","Bambu","Koin"].forEach(function(n,s){h+='<div class="tgl">'+n+'</div><div class="tr">';for(var i=0;i<9;i++){var t=s*9+i;h+='<button class="tb" data-t="'+t+'">'+tg(t)+'</button>'}h+='</div>'});h+='<div class="tgl">Angin, Naga &amp; Joker</div><div class="tr c4">';[27,28,29,30,31,32,33,34].forEach(function(t){h+='<button class="tb" data-t="'+t+'">'+tg(t)+'</button>'});h+='</div><div class="tgl">Bunga (ketuk untuk memilih): merah 春夏秋冬, hitam 梅蘭菊竹</div><div class="tr c4">';for(var i=0;i<8;i++)h+='<button class="tb fl" data-f="'+i+'">'+fl(i)+'</button>';$("pal").innerHTML=h+'</div>'}
+function drawHand(){H.sort(function(a,b){return a-b});$("hc").textContent=H.length;[].forEach.call(document.querySelectorAll(".fl"),function(b){b.classList.toggle("sel",FL.indexOf(+b.dataset.f)>=0)});$("hand").innerHTML=H.length?H.map(function(t,i){return'<button class="ht '+tc(t)+'" data-i="'+i+'">'+tg(t)+'</button>'}).join(""):'<span class="note">Belum ada ubin</span>'}
+function hchg(){drawHand();analyze();render()}
+var GT=[],GQ=[],GS=[],PR=[],ALL,CAND=[];
+(function(){var i,s;for(i=0;i<34;i++){GT.push({t:"t",id:i,x:[i,i,i]});GQ.push({t:"q",id:i,x:[i,i,i,i]});PR.push({t:"p",id:i,x:[i,i]})}for(s=0;s<3;s++)for(i=0;i<7;i++){var b=s*9+i;GS.push({t:"s",id:b,x:[b,b+1,b+2]})}ALL=GT.concat(GQ,GS,PR);for(i=0;i<34;i++)CAND[i]=ALL.filter(function(d){return d.x.indexOf(i)>=0})})();
+function dec(c,J,k,pc,cur,cb,q){
+ var m=-1,i;for(i=0;i<34;i++)if(c[i]){m=i;break}
+ if(!k&&!pc){if(m<0&&J===0)cb(cur);return}
+ (m<0?ALL:CAND[m]).forEach(function(d){
+  var p=d.t==="p";if(p?!pc:!k)return;if(d.t==="q"&&!q)return;
+  var u=[],js=0;d.x.forEach(function(id){if(c[id]>0){c[id]--;u.push(id)}else js++});
+  if(js<=J){cur.push({d:d,j:js});dec(c,J-js,p?k:k-1,p?pc-1:pc,cur,cb,q);cur.pop()}
+  u.forEach(function(id){c[id]++})})
+}
+function flags(cur,sp){
+ var f={jk:0},G=cur.filter(function(e){return e.d.t!=="p"}),P=cur.filter(function(e){return e.d.t==="p"}),tl=[],hon=0,term=0,allT=true,su={},tw=D.tw|0,sw=(V.win-dealer()+4)%4;
+ cur.forEach(function(e){f.jk+=e.j;e.d.x.forEach(function(t){tl.push(t)})});
+ tl.forEach(function(t){if(t>26)hon++;else{su[t/9|0]=1;if(t%9&&t%9<8)allT=false;else term++}});
+ var ns=Object.keys(su).length;
+ f.s8=ns===1&&!hon;f.s3=ns===1&&hon>0;f.s10=!ns;f.s11=!hon&&allT&&ns>0;f.s5=hon>0&&ns>0&&allT;f.nof=!hon&&!(N.fr+N.fh);
+ if(sp){f.s7=true;return f}
+ var sq=G.filter(function(e){return e.d.t==="s"}),tr=G.filter(function(e){return e.d.t!=="s"}),pid=P[0].d.id;
+ f.nm=0;f.nl=0;
+ tr.forEach(function(e){var id=e.d.id;if(id===31)f.nm++;else if(id>31)f.nl++;if(id===27+tw)f.am=true;if(id===27+sw)f.ad=true});
+ var dg=f.nm+f.nl,wg=tr.filter(function(e){return e.d.id>26&&e.d.id<31}).length;
+ f.s1=sq.length===4&&pid<31&&(pid<27||(pid!==27+tw&&pid!==27+sw));
+ f.s2=tr.length===4;f.s16=G.every(function(e){return e.d.t==="q"});
+ f.s4=[0,1,2].some(function(s){return[0,3,6].every(function(o){return sq.some(function(e){return e.d.id===s*9+o})})});
+ f.s6=dg===2&&pid>30;f.s9=dg===3;f.s12=wg===3&&pid>26&&pid<31;f.s13=wg===4;
+ f.p28=pid<27&&(pid%9===1||pid%9===7);
+ f.jp=P[0].j===2;f.jt=G.some(function(e){return e.j===3&&e.d.t==="t"});
+ return f}
+function score(f){var n={nm:f.nm||0,nl:f.nl||0,jk:f.jk||0,fr:N.fr,fh:N.fh,fs:N.fs},c={wall:$("wall").checked,closed:$("closed").checked};for(var k in f)c[k]=f[k];X={c:c,n:n};var t=sum(calc());X=null;return t}
+var RO=[0,8,9,17,18,26,27,28,29,30,31,32,33];
+function isOrph(c){var d=0,i;for(i=0;i<34;i++){if(c[i]&&RO.indexOf(i)<0)return false;if(c[i]>2)return false;if(c[i]===2)d++}return d<=1}
+function isGate(c){var B=[3,1,1,1,1,1,1,1,3];for(var s=0;s<3;s++){var ok=true,i,e;for(i=0;i<34;i++)if(c[i]&&(i>26||(i/9|0)!==s)){ok=false;break}if(!ok)continue;for(e=0;e<9;e++){var g=true;for(i=0;i<9;i++)if(c[s*9+i]>B[i]+(i===e?1:0)){g=false;break}if(g)return true}}return false}
+function best(){
+ var c=[],J=0,i,n0=H.length,q=n0-14,res=null;for(i=0;i<34;i++)c[i]=0;H.forEach(function(t){t===34?J++:c[t]++});
+ function cons(f){var t=score(f);if(!res||t>res.t)res={f:f,t:t}}
+ if(n0>=14&&n0<=18){
+  dec(c,J,4,1,[],function(cur){if(cur.filter(function(e){return e.d.t==="q"}).length===q)cons(flags(cur,false))},q);
+  if(n0===14){dec(c,J,0,7,[],function(cur){cons(flags(cur,true))},0);
+   if(isOrph(c))cons({s14:1,jk:J});
+   if(isGate(c))cons({s15:1,jk:J,nof:!(N.fr+N.fh)})}
+ }
+ if(J===4)cons({j4:1,jk:4});
+ return res}
+function analyze(){
+ var el=$("hinfo");el.className="hinfo";if(FL.length)syncFl();
+ var ids=S.map(function(s){return s[0]}).concat(["am","ad","p28","nof","jp","jt","j4"]);
+ if(!H.length){el.textContent="Masukkan ubin untuk dihitung otomatis, atau isi poin secara manual di bawah.";return}
+ var r=best(),f=r?r.f:null;
+ ids.forEach(function(i){$(i).checked=!!(f&&f[i])});
+ N.nm=f&&f.nm||0;N.nl=f&&f.nl||0;N.jk=f?f.jk||0:H.filter(function(t){return t===34}).length;
+ if(!f){el.className="hinfo bad";el.textContent=H.length<14?"Ubin "+H.length+" dari 14: lanjutkan memilih (tambah 1 untuk tiap kuartet).":"Belum membentuk tangan menang (4 kelompok + 1 pasang, 7 pasangan, atau tangan khusus).";return}
+ var nm=S.filter(function(s){return f[s[0]]}).map(function(s){return s[1]});if(f.j4)nm=["4 Joker (menang langsung)"];
+ el.textContent="Tangan sah ✓ "+(nm.length?nm.join(", "):"struktur biasa")+" → total "+r.t+" poin";
+}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f!==undefined){var fi=+b.dataset.f,k=FL.indexOf(fi);if(k<0)FL.push(fi);else FL.splice(k,1);syncFl();hchg()}
+ else if(b.classList.contains("tb")){var t=+b.dataset.t;if(H.length<18&&H.filter(function(x){return x===t}).length<4)H.push(t);hchg()}
+ else if(b.classList.contains("ht")){H.splice(+b.dataset.i,1);hchg()}
+ else if(b.id==="hundo"){H.pop();hchg()}else if(b.id==="hclr"){H=[];hchg()}});
 function names(){D.p=[0,1,2,3].map(function(i){return $("n"+i).value.trim()||"Pemain "+(i+1)})}
 function tab(t){[].forEach.call(document.querySelectorAll(".tab"),function(e){e.style.display=e.id===t?"block":"none"});
  [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.t===t)});
@@ -304,6 +405,7 @@ function tab(t){[].forEach.call(document.querySelectorAll(".tab"),function(e){e.
 function seg(el,fn){el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(el.children,function(x){x.classList.remove("on")});b.classList.add("on");fn(b.dataset.v)})}
 $("nav").onclick=function(e){var b=e.target.closest("button");if(b)tab(b.dataset.t)};
 seg($("lvl"),function(v){D.min=+v;store()});
+seg($("tw"),function(v){D.tw=+v;store();if(H.length){analyze();render()}});
 seg($("way"),function(v){way=v;render()});
 document.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;N[k]=Math.max(0,Math.min(MX[k],N[k]+(+b.dataset.d)));render()});
 document.addEventListener("change",function(e){if(e.target.closest("#t2"))render()});
@@ -314,7 +416,8 @@ $("draw").onclick=function(){record(true)};
 $("undo").onclick=function(){if(D.g.length&&confirm("Hapus permainan terakhir?")){D.g.pop();store();draw3();render()}};
 $("csv").onclick=csv;
 [].forEach.call($("lvl").children,function(b){b.classList.toggle("on",+b.dataset.v===D.min)});
-V.win=dealer();V.dis=(V.win+1)%4;tab("t1");render();draw3();
+[].forEach.call($("tw").children,function(b){b.classList.toggle("on",+b.dataset.v===(D.tw|0))});
+pal();drawHand();analyze();V.win=dealer();V.dis=(V.win+1)%4;tab("t1");render();draw3();
 </script>
 </body>
 </html>
