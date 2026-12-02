@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poin 108 – Pencatat Skor Majiang Sport Indonesia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🀄</text></svg>">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#1d2a24;--mute:#5d6b63;--line:#d9d2c0;--green:#1f5d45;--green2:#e1eee6;--red:#a3262a;--red2:#f6e4e2;--gold:#a67a1c}
+@media (prefers-color-scheme:dark){:root{--bg:#14201a;--card:#1c2b23;--ink:#ece8da;--mute:#9db0a5;--line:#34483c;--green:#6fcf9f;--green2:#21392d;--red:#ff8d88;--red2:#3a2321;--gold:#e0b45a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2{font-family:Georgia,serif;margin:0}
+header{background:var(--green);color:var(--card);padding:16px 14px 0}
+header h1{font-size:22px}header p{margin:2px 0 10px;font-size:13px;opacity:.85}
+nav{display:flex;gap:4px}
+nav button{flex:1;border:0;background:rgba(255,255,255,.15);color:inherit;padding:10px 6px;border-radius:8px 8px 0 0;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--green);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;gap:12px}
+@media(min-width:860px){.grid{grid-template-columns:1fr 340px;align-items:start}.stick{position:sticky;top:12px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+h2{font-size:18px;color:var(--green);margin-bottom:8px}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;border-bottom:1px dotted var(--line);cursor:pointer;font-size:15px}
+label.o:last-child{border:0}
+label.o input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--green)}
+.pt{margin-left:auto;color:var(--gold);font-weight:700;white-space:nowrap;padding-left:8px}
+.sub{font-size:12.5px;color:var(--mute);display:block;font-weight:400}
+.note{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--green);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--green);padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--green);color:var(--card)}
+.num{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-bottom:1px dotted var(--line);font-size:15px}
+.num:last-child{border:0}
+.st{display:flex;align-items:center;gap:8px}
+.st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--green);background:transparent;color:var(--green);font-size:18px;cursor:pointer}
+.st b{min-width:18px;text-align:center}
+input[type=text],select,input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.f{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+@media(max-width:480px){.f{grid-template-columns:1fr}}
+.pl{display:grid;grid-template-columns:auto 1fr 56px 56px;gap:6px;align-items:center;margin-bottom:6px;font-size:14px}
+.btn{width:100%;padding:12px;border:0;border-radius:8px;background:var(--green);color:var(--card);font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.s{background:transparent;border:1px solid var(--green);color:var(--green)}
+.btn.d{background:transparent;border:1px solid var(--red);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.total{font:700 48px/1 Georgia,serif;color:var(--green)}
+.badge{display:inline-block;border-radius:6px;padding:3px 8px;font-size:13px;font-weight:600;margin:6px 0}
+.ok{background:var(--green2);color:var(--green)}.no{background:var(--red2);color:var(--red)}
+ul{list-style:none;margin:6px 0;padding:0;font-size:14px}
+li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dotted var(--line)}
+li.x{color:var(--mute)}li.x span:first-child{text-decoration:line-through}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+tr.tot td{font-weight:700;border-top:2px solid var(--green)}
+.banner{background:var(--green2);color:var(--green);padding:10px 12px;border-radius:8px;margin-bottom:12px;font-weight:600}
+.table{position:relative;aspect-ratio:4/5;max-width:560px;margin:0 auto 12px;border-radius:26px;background:radial-gradient(circle at 50% 50%,#2f7d5b,#1b553d 72%);border:10px solid #6b4a2b;box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 8px 20px rgba(0,0,0,.25);color:#fff}
+@media(min-width:600px){.table{aspect-ratio:1/1}}
+.seat{position:absolute;width:38%;text-align:center;background:#fffdf8;color:#1d2a24;border-radius:12px;padding:8px 6px;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .2s}
+.seat:hover{transform:translateY(-3px)}
+.seat.dealer{box-shadow:0 0 0 3px var(--gold),0 4px 12px rgba(0,0,0,.4)}
+.seat.b{bottom:12px;left:31%}.seat.t{top:12px;left:31%}.seat.l,.seat.r{width:27%;top:50%;margin-top:-62px}.seat.l{left:8px}.seat.r{right:8px}
+.seat .w{font:700 26px/1 serif}.seat .w.e{color:#a3262a}
+.seat small{display:block;font:400 10px/1.3 "Segoe UI",sans-serif;color:#5d6b63}
+.seat input{background:transparent;color:#1d2a24;border:0;border-bottom:1px dashed #b9b19a;border-radius:0;padding:2px;text-align:center;font-weight:700;font-size:14px;margin:4px 0}
+.seat .sc{font:700 20px/1.1 Georgia,serif}
+.seat .dl{font:700 16px/1.3 "Segoe UI",sans-serif;color:#1f5d45}
+.dl.new{animation:pop .7s}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
+.ctr{position:absolute;left:31%;right:31%;top:50%;transform:translateY(-50%);text-align:center}
+.gm{font:700 18px/1.2 Georgia,serif}.gd{font-size:12px;opacity:.85;margin-bottom:8px}
+.ctr .btn{width:auto;padding:8px 12px;font-size:13px;margin:0;background:#fffdf8;color:#1f5d45}
+.toast{display:none;background:var(--gold);color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:600;text-align:center;animation:pop .5s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.chips button{border:1px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--green);color:var(--card)}
+.fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border:0;border-radius:999px;padding:12px 18px;font:700 16px "Segoe UI",sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;z-index:5}
+.fab.ok{background:var(--green);color:var(--card)}.fab.no{background:#a3262a;color:#fff}
+@media(min-width:860px){.fab{display:none}}
+@media(prefers-reduced-motion:reduce){.dl.new,.toast{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Poin 108</h1><p>Majiang Sport Indonesia – PB ORAMA. Pencatat skor per permainan.</p>
+<nav id="nav"><button data-t="t1" class="on">Meja</button><button data-t="t2">Permainan</button><button data-t="t3">Klasemen &amp; Log</button></nav>
+</header>
+<main>
+
+<div id="t1" class="tab on">
+<div class="toast" id="toast"></div>
+<div class="table">
+<div class="seat b" id="s0"></div><div class="seat r" id="s1"></div><div class="seat t" id="s2"></div><div class="seat l" id="s3"></div>
+<div class="ctr"><div class="gm" id="gm"></div><div class="gd" id="gd"></div><button class="btn" id="go"></button></div>
+</div>
+<section><h2>Pengaturan meja</h2>
+<p class="note" style="margin:0 0 8px">Ketuk nama di meja untuk mengganti. Angin kursi mengikuti Tuan Rumah (Timur), berputar searah kursi.</p>
+<div class="seg" id="lvl" style="display:inline-flex"><button data-v="0">Pemula (tanpa minimum)</button><button data-v="5">Lanjutan (minimum 5)</button></div>
+<button class="btn d" id="newround">Babak baru (hapus log)</button>
+<p class="note">Satu babak = 8 permainan. Data tersimpan otomatis di browser ini.</p>
+</section></div>
+
+<div id="t2" class="tab">
+<div class="banner" id="bar"></div>
+<div class="grid">
+<div>
+<section><h2>Cara menang</h2>
+<div class="seg" id="way" style="display:inline-flex;margin-bottom:6px"><button data-v="zimo" class="on">Zi-Mo</button><button data-v="hu">HU (buangan)</button></div>
+<label class="o"><input type="checkbox" id="closed"><span>Tangan tertutup<span class="sub">Tidak pernah ambil buangan, kecuali ubin kemenangan terakhir</span></span><span class="pt">+1</span></label>
+<label class="o"><input type="checkbox" id="wall"><span>Menang dari dinding seluruhnya<span class="sub">Menggantikan Zi-Mo dan Tangan Tertutup</span></span><span class="pt">+3</span></label>
+</section>
+<section><h2>Struktur kemenangan</h2><p class="note" style="margin:0 0 4px">Poin kedua (tanpa joker) otomatis dipakai jika joker = 0.</p><div id="struct"></div></section>
+<section><h2>Kelompok khusus</h2>
+<div class="num"><span>Naga Merah (trio/kuartet) <b class="pt">+2</b></span><span class="st"><button data-k="nm" data-d="-1">−</button><b id="v_nm">0</b><button data-k="nm" data-d="1">+</button></span></div>
+<div class="num"><span>Naga Putih/Hijau <b class="pt">+1</b></span><span class="st"><button data-k="nl" data-d="-1">−</button><b id="v_nl">0</b><button data-k="nl" data-d="1">+</button></span></div>
+<label class="o"><input type="checkbox" id="am"><span>Angin Meja</span><span class="pt">+1</span></label>
+<label class="o"><input type="checkbox" id="ad"><span>Angin Duduk<span class="sub">Boleh bersamaan dengan Angin Meja</span></span><span class="pt">+1</span></label>
+<label class="o"><input type="checkbox" id="p28"><span>Pasangan angka 2 atau 8</span><span class="pt">+1</span></label>
+<label class="o"><input type="checkbox" id="nof"><span>Tanpa bunga, naga, angin</span><span class="pt">+2</span></label>
+</section>
+<section><h2>Joker</h2>
+<div class="num"><span>Jumlah joker</span><span class="st"><button data-k="jk" data-d="-1">−</button><b id="v_jk">0</b><button data-k="jk" data-d="1">+</button></span></div>
+<label class="o"><input type="checkbox" id="jp"><span>2 joker sebagai pasangan</span><span class="pt">+10</span></label>
+<label class="o"><input type="checkbox" id="jt"><span>3 joker sebagai trio</span><span class="pt">+20</span></label>
+<label class="o"><input type="checkbox" id="j4"><span>4 joker, menang langsung<span class="sub">Hanya +10</span></span><span class="pt">+10</span></label>
+</section>
+<section><h2>Ubin bunga</h2>
+<div class="num"><span>Bunga merah (0–4)</span><span class="st"><button data-k="fr" data-d="-1">−</button><b id="v_fr">0</b><button data-k="fr" data-d="1">+</button></span></div>
+<div class="num"><span>Bunga hitam (0–4)</span><span class="st"><button data-k="fh" data-d="-1">−</button><b id="v_fh">0</b><button data-k="fh" data-d="1">+</button></span></div>
+<div class="num"><span>Bunga sesuai tempat duduk <b class="pt">+1</b></span><span class="st"><button data-k="fs" data-d="-1">−</button><b id="v_fs">0</b><button data-k="fs" data-d="1">+</button></span></div>
+<p class="note">4 merah +7, 4 hitam +3, 8 lengkap +10 (menang langsung).</p>
+</section>
+</div>
+<aside class="stick">
+<section><h2>Poin tangan</h2>
+<div class="total" id="tot">0</div><span class="badge" id="badge"></span>
+<ul id="lines"></ul>
+<h2 style="margin-top:10px">Pencatatan</h2>
+<label class="sub">Pemenang</label><div class="chips" id="win"></div>
+<div id="disw"><label class="sub">Pembuang ubin (HU)</label><div class="chips" id="dis"></div></div>
+<label class="sub" style="margin-top:8px">Poin langsung kuartet (tertutup +6 / terbuka +3)</label>
+<div id="quads"></div>
+<label class="sub" style="margin-top:6px">Penalti: pemain pelanggar (+5 untuk tiga pemain lain)</label>
+<div class="chips" id="pen"></div>
+<button class="btn" id="save">Simpan permainan</button>
+<button class="btn s" id="draw">Catat seri (ubin dinding habis)</button>
+<p class="note" id="msg"></p>
+</section></aside>
+</div><button class="fab" id="fab" type="button"></button></div>
+
+<div id="t3" class="tab on" style="display:none">
+<section><h2>Klasemen</h2><div class="scroll"><table id="rank"></table></div></section>
+<section><h2>Log permainan</h2><div class="scroll"><table id="log"></table></div>
+<button class="btn s" id="csv">Ekspor CSV</button>
+<button class="btn d" id="undo">Hapus permainan terakhir</button></section>
+</div>
+</main>
+<script>
+var S=[["s1","4 Deret Urut",2,2],["s2","4 Trio",3,3],["s3","Setengah Seragam",3,3],["s4","Urutan Lengkap",3,3],["s5","Campuran Terminal",3,3],["s6","Tiga Naga Kecil",3,3],["s7","Tujuh Pasangan",10,20],["s8","Seragam Lengkap",15,25],["s9","Tiga Naga Besar",20,30],["s10","Semua Angin/Naga",20,30],["s11","Semua Terminal",20,30],["s12","Empat Angin Kecil",25,35],["s13","Empat Angin Besar",30,40],["s14","13 Pusaka",30,40],["s15","9 Pintu",30,40],["s16","Semua Kuartet",40,50]];
+var N={nm:0,nl:0,jk:0,fr:0,fh:0,fs:0},MX={nm:4,nl:8,jk:4,fr:4,fh:4,fs:2},way="zimo";
+var D={p:["Pemain 1","Pemain 2","Pemain 3","Pemain 4"],min:5,g:[]};
+try{var r=localStorage.getItem("poin108");if(r)D=JSON.parse(r)}catch(e){}
+function $(i){return document.getElementById(i)}
+function on(i){return $(i).checked}
+function store(){try{localStorage.setItem("poin108",JSON.stringify(D))}catch(e){}}
+function dealer(){var d=0;D.g.forEach(function(g){if(g.w!==d)d=(d+1)%4});return d}
+$("struct").innerHTML=S.map(function(s){return '<label class="o"><input type="checkbox" id="'+s[0]+'"><span>'+s[1]+'</span><span class="pt">+'+s[2]+(s[2]!==s[3]?' / +'+s[3]:'')+'</span></label>'}).join("");
+$("quads").innerHTML='<div class="pl" style="font-size:12px;color:var(--mute)"><span></span><span></span><span>Tutup</span><span>Buka</span></div>'+[0,1,2,3].map(function(i){return '<div class="pl"><span>'+(i+1)+'</span><span id="qn'+i+'"></span><input type="number" id="qc'+i+'" min="0" max="4" value="0"><input type="number" id="qo'+i+'" min="0" max="4" value="0"></div>'}).join("");
+
+function calc(){
+ var L=[],jk=N.jk,nj=jk===0;
+ function add(t,p,x){L.push({t:t,p:p,x:x||null})}
+ if(on("j4")&&jk===4){add("4 Joker (menang langsung)",10);return L}
+ if(N.fr===4&&N.fh===4){add("8 Bunga Lengkap (menang langsung)",10);return L}
+ var sel={};S.forEach(function(s){sel[s[0]]=on(s[0])});
+ var dragX=sel.s9||sel.s10,windX=sel.s10||sel.s12||sel.s13;
+ S.forEach(function(s){if(sel[s[0]])add(s[1]+(s[2]!==s[3]?(nj?" (tanpa joker)":" (dengan joker)"):""),nj?s[3]:s[2],s[0]==="s2"&&(sel.s10||sel.s13||sel.s16)?"tidak digabung dengan struktur terpilih":null)});
+ if(on("wall")){add("Menang dari dinding seluruhnya",3);if(way==="zimo")add("Zi-Mo",1,"digantikan poin dinding");if(on("closed"))add("Tangan tertutup",1,"digantikan poin dinding")}
+ else{if(way==="zimo")add("Zi-Mo",1);if(on("closed"))add("Tangan tertutup",1)}
+ var dx=dragX?"tidak digabung dengan struktur terpilih":null,wx=windX?"tidak digabung dengan struktur angin":null;
+ if(N.nm)add("Naga Merah ×"+N.nm,2*N.nm,dx);
+ if(N.nl)add("Naga Putih/Hijau ×"+N.nl,N.nl,dx);
+ if(on("am"))add("Angin Meja",1,wx);
+ if(on("ad"))add("Angin Duduk",1,wx);
+ if(on("p28"))add("Pasangan angka 2/8",1,(sel.s7||on("jp"))?"tidak digabung dengan Tujuh Pasangan/Pasangan Joker":null);
+ if(on("nof"))add("Tanpa bunga, naga, angin",2);
+ var jt=on("jt"),jp=on("jp");
+ if(jt)add("Trio Joker",20);
+ if(jp)add("Pasangan Joker",10);
+ if(jk>0)add("Joker ×"+jk,jk,(jt||jp)?"tidak digabung dengan Pasangan/Trio Joker":null);
+ if(nj)add("Tanpa Joker",2,sel.s7?"tidak digabung dengan Tujuh Pasangan":null);
+ if(N.fr===4)add("4 Bunga Merah",7);else if(N.fr)add("Bunga merah ×"+N.fr,N.fr);
+ if(N.fh===4)add("4 Bunga Hitam",3);
+ if(N.fs)add("Bunga sesuai kursi ×"+N.fs,N.fs,(N.fr===4||N.fh===4)?"tidak digabung dengan 4 bunga":null);
+ return L}
+function sum(L){var t=0;L.forEach(function(l){if(!l.x)t+=l.p});return t}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fillSel(){
+ var dl=dealer();
+ ["win","dis","pen"].forEach(function(id){$(id).innerHTML=(id==="pen"?'<button data-c="pen" data-v="-1">Tidak ada</button>':'')+D.p.map(function(n,i){return '<button data-c="'+id+'" data-v="'+i+'">'+WC[(i-dl+4)%4]+' '+esc(n)+'</button>'}).join("")});
+ chipOn();[0,1,2,3].forEach(function(i){$("qn"+i).textContent=D.p[i]});
+}
+function chipOn(){["win","dis","pen"].forEach(function(id){[].forEach.call($(id).children,function(b){b.classList.toggle("on",+b.dataset.v===V[id])})})}
+function render(){
+ var L=calc(),t=sum(L),ok=t>0&&t>=D.min,done=D.g.length>=8,dl=dealer();
+ $("tot").textContent=t;$("fab").textContent=t+" poin"+(ok?" ✓":"");$("fab").className="fab "+(ok?"ok":"no");
+ $("badge").className="badge "+(ok?"ok":"no");
+ $("badge").textContent=ok?"Sah untuk deklarasi":(t?"Di bawah minimum "+D.min+" poin":"Belum ada poin");
+ $("lines").innerHTML=L.length?L.map(function(l){return '<li'+(l.x?' class="x"':'')+'><span>'+l.t+(l.x?' ('+l.x+')':'')+'</span><span>+'+l.p+'</span></li>'}).join(""):'<li><span>Pilih kombinasi tangan</span></li>';
+ ["nm","nl","jk","fr","fh","fs"].forEach(function(k){$("v_"+k).textContent=N[k]});
+ $("disw").style.display=way==="hu"?"":"none";
+ $("bar").textContent=done?"Babak selesai (8 permainan). Lihat Klasemen & Log.":"Permainan "+(D.g.length+1)+" dari 8 · Tuan Rumah: "+D.p[dl];
+ $("save").disabled=done;$("draw").disabled=done;
+}
+function reset(){
+ [].forEach.call(document.querySelectorAll("#t2 input[type=checkbox]"),function(c){c.checked=false});
+ for(var k in N)N[k]=0;
+ [0,1,2,3].forEach(function(i){$("qc"+i).value=0;$("qo"+i).value=0});
+ V.pen=-1;V.win=dealer();V.dis=(V.win+1)%4;fillSel();$("msg").textContent="";render();
+}
+function record(draw){
+ var L=calc(),t=sum(L),w=draw?-1:V.win,d=V.dis,pen=V.pen;
+ if(!draw){
+  if(!(t>0&&t>=D.min)){$("msg").textContent="Poin belum mencapai minimum "+D.min+".";return}
+  if(way==="hu"&&d===w){$("msg").textContent="Pembuang ubin tidak boleh sama dengan pemenang.";return}
+ }
+ var s=[0,0,0,0],q=[0,0,0,0];
+ if(!draw){
+  if(way==="zimo")s[w]=t*8;
+  else{for(var i=0;i<4;i++){if(i===w)s[i]=t*6;else if(i!==d)s[i]=t}}
+ }
+ for(var i=0;i<4;i++){q[i]=(+$("qc"+i).value||0)*6+(+$("qo"+i).value||0)*3;s[i]+=q[i]}
+ if(pen>=0)for(var i=0;i<4;i++)if(i!==pen)s[i]+=5;
+ D.g.push({n:D.g.length+1,dl:dealer(),w:w,way:draw?"":way,d:way==="hu"&&!draw?d:-1,pts:draw?0:t,s:s,pen:pen,det:draw?"Seri":L.filter(function(l){return!l.x}).map(function(l){return l.t+" +"+l.p}).join("; ")});
+ var m=draw?"Seri: ubin dinding habis":D.p[w]+" menang "+(way==="zimo"?"Zi-Mo":"HU")+" dengan "+t+" poin, skor +"+s[w];
+ store();reset();draw3();flash=m;tab("t1");setTimeout(function(){flash=null;$("toast").style.display="none"},5000);
+}
+function draw3(){
+ var tot=[0,0,0,0];D.g.forEach(function(g){g.s.forEach(function(v,i){tot[i]+=v})});
+ var ord=[0,1,2,3].sort(function(a,b){return tot[b]-tot[a]});
+ $("rank").innerHTML='<tr><th class="l">#</th><th class="l">Pemain</th><th>Skor</th></tr>'+ord.map(function(i,r){return '<tr><td class="l">'+(r+1)+'</td><td class="l">'+esc(D.p[i])+'</td><td><b>'+tot[i]+'</b></td></tr>'}).join("");
+ $("log").innerHTML='<tr><th class="l">#</th><th class="l">Tuan Rumah</th><th class="l">Hasil</th>'+D.p.map(function(n){return '<th>'+esc(n)+'</th>'}).join("")+'</tr>'+
+ D.g.map(function(g){var h=g.w<0?"Seri":esc(D.p[g.w])+" "+(g.way==="zimo"?"Zi-Mo":"HU dari "+esc(D.p[g.d]))+" ("+g.pts+" poin)";
+  return '<tr title="'+esc(g.det)+'"><td class="l">'+g.n+'</td><td class="l">'+esc(D.p[g.dl])+'</td><td class="l">'+h+(g.pen>=0?" · penalti "+esc(D.p[g.pen]):"")+'</td>'+g.s.map(function(v){return '<td>'+v+'</td>'}).join("")+'</tr>'}).join("")+
+ (D.g.length?'<tr class="tot"><td class="l" colspan="3">Total</td>'+tot.map(function(v){return '<td>'+v+'</td>'}).join("")+'</tr>':'<tr><td class="l" colspan="7">Belum ada permainan.</td></tr>');
+}
+function csv(){
+ var rows=[["No","TuanRumah","Pemenang","Cara","Pembuang","Poin"].concat(D.p,["Rincian"])];
+ D.g.forEach(function(g){rows.push([g.n,D.p[g.dl],g.w<0?"Seri":D.p[g.w],g.way,g.d<0?"":D.p[g.d],g.pts].concat(g.s,[g.det]))});
+ var t=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download="poin108-log.csv";a.click();
+}
+var WC=["東","南","西","北"],WN=["Timur","Selatan","Barat","Utara"],V={win:0,dis:1,pen:-1},flash=null;
+function tbl(){
+ var dl=dealer(),tot=[0,0,0,0],n=D.g.length,last=D.g[n-1];
+ D.g.forEach(function(g){g.s.forEach(function(v,i){tot[i]+=v})});
+ for(var i=0;i<4;i++){
+  var w=(i-dl+4)%4,rec=D.g.slice(-4,-1).reverse().map(function(g){return "+"+g.s[i]});
+  $("s"+i).className="seat "+"brtl"[i]+(i===dl?" dealer":"");
+  $("s"+i).innerHTML='<div class="w'+(w?'':' e')+'">'+WC[w]+'<small>'+WN[w]+(i===dl?' · Tuan Rumah':'')+'</small></div><input class="nm" id="n'+i+'" value="'+esc(D.p[i])+'" maxlength="24" aria-label="Nama pemain '+(i+1)+'"><div class="sc">'+tot[i]+'</div><div class="dl'+(flash?' new':'')+'">'+(last?'+'+last.s[i]:'–')+'</div><small>poin terakhir'+(rec.length?'<br>sebelumnya '+rec.join(" "):'')+'</small>';
+ }
+ $("gm").textContent=n>=8?"Babak selesai":"Permainan "+(n+1)+" / 8";
+ $("gd").textContent="Tuan Rumah: "+D.p[dl];
+ $("go").textContent=n>=8?"Lihat klasemen":"Mulai permainan";
+ $("toast").textContent=flash||"";$("toast").style.display=flash?"block":"none";
+}
+document.addEventListener("click",function(e){var b=e.target.closest("button[data-c]");if(!b)return;V[b.dataset.c]=+b.dataset.v;if(V.dis===V.win)V.dis=(V.win+1)%4;chipOn()});
+document.addEventListener("change",function(e){var t=e.target;if(t.classList.contains("nm")){var i=+t.id.slice(1);D.p[i]=t.value.trim()||"Pemain "+(i+1);t.value=D.p[i];store()}});
+$("fab").onclick=function(){$("tot").scrollIntoView({behavior:"smooth"})};
+function names(){D.p=[0,1,2,3].map(function(i){return $("n"+i).value.trim()||"Pemain "+(i+1)})}
+function tab(t){[].forEach.call(document.querySelectorAll(".tab"),function(e){e.style.display=e.id===t?"block":"none"});
+ [].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.t===t)});
+ if(t==="t3")draw3();if(t==="t1")tbl();if(t==="t2"){fillSel();render()}window.scrollTo(0,0)}
+function seg(el,fn){el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(el.children,function(x){x.classList.remove("on")});b.classList.add("on");fn(b.dataset.v)})}
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b)tab(b.dataset.t)};
+seg($("lvl"),function(v){D.min=+v;store()});
+seg($("way"),function(v){way=v;render()});
+document.addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;N[k]=Math.max(0,Math.min(MX[k],N[k]+(+b.dataset.d)));render()});
+document.addEventListener("change",function(e){if(e.target.closest("#t2"))render()});
+$("go").onclick=function(){tab(D.g.length>=8?"t3":"t2")};
+$("newround").onclick=function(){if(confirm("Hapus semua log dan mulai babak baru? Ekspor CSV dulu jika perlu.")){D.g=[];store();reset();draw3()}};
+$("save").onclick=function(){record(false)};
+$("draw").onclick=function(){record(true)};
+$("undo").onclick=function(){if(D.g.length&&confirm("Hapus permainan terakhir?")){D.g.pop();store();draw3();render()}};
+$("csv").onclick=csv;
+[].forEach.call($("lvl").children,function(b){b.classList.toggle("on",+b.dataset.v===D.min)});
+V.win=dealer();V.dis=(V.win+1)%4;tab("t1");render();draw3();
+</script>
+</body>
+</html>
