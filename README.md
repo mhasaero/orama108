@@ -14,3 +14,12 @@ Situs statis (tanpa build, tanpa dependensi). Data tersimpan di browser (localSt
 npm i -g vercel
 vercel --prod
 ```
+
+## Scan kamera (membaca ubin)
+Fitur **SCAN** di layar tangan memotret ubin lalu mengirimnya ke `api/scan.js`, yang memanggil Claude (vision).
+1. Di Vercel: **Project → Settings → Environment Variables**, tambahkan:
+   - `ANTHROPIC_API_KEY` = kunci API Anthropic Anda (wajib)
+   - `SCAN_CODE` = kode rahasia buatan Anda (disarankan; dimasukkan sekali di aplikasi saat pertama kali scan)
+   - `ANTHROPIC_MODEL` = opsional, default `claude-sonnet-5-5`
+2. Redeploy. Setiap scan memakai kuota API Anda.
+3. Scan tidak berfungsi saat `index.html` dibuka langsung dari file (butuh `/api/scan` di Vercel).
